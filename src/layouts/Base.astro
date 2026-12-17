@@ -133,7 +133,7 @@ if (typeof WebAssembly !== 'object' || !navigator.gpu || typeof window.showDirec
   {body === undefined ? <slot /> : <Fragment set:html={body} />}
 
   <footer class="lp-site-footer">
-    <span class="lp-version">{t.footer.author}</span>
+    <a class="lp-version" href="https://andrewyao.app">{t.footer.author}</a>
     <a class="lp-version" href="https://github.com/andrewyao/lightphotos/issues">{t.footer.feedback}</a>
     <a class="lp-version" href={href("/privacy.html")}>{t.footer.privacy}</a>
     <a class="lp-version" href={href("/terms.html")}>{t.footer.terms}</a>
