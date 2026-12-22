@@ -35,6 +35,12 @@ test('app properties are event-specific and local paths never reach D1', async (
   assert.deepEqual(JSON.parse(rows[0][7]), { photo_count_bucket: '100-999' });
   assert.ok(!JSON.stringify(rows).includes('private'));
 });
+test('events from the built-in sample photos keep their tag', async () => {
+  for (const name of ['folder_opened', 'first_photo_rendered']) {
+    const rows = await record({ name, props: { photo_count_bucket: 'samples' } });
+    assert.deepEqual(JSON.parse(rows[0][7]), { photo_count_bucket: 'samples' });
+  }
+});
 test('unknown enum values and numeric timing abuse are removed', async () => {
   for (const props of [{ reason: 'my-secret-name' }, { reason: '/a/b' }, { ms: 123 }]) {
     const rows = await record({ name: 'decode_error', props });

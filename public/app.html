@@ -55,9 +55,9 @@ if (!navigator.gpu && window.lpTrack) {
   window.lpTrack('webgpu_unsupported', { reason: 'api_missing' });
 }
 
-const bindings = await import('/app/lightphotos-a5d312524c5261a4.js');
+const bindings = await import('/app/lightphotos-59be3773597b92b1.js');
 const init = bindings.default;
-const wasm = await init({ module_or_path: '/app/lightphotos-a5d312524c5261a4_bg.wasm' });
+const wasm = await init({ module_or_path: '/app/lightphotos-59be3773597b92b1_bg.wasm' });
 
 window.wasmBindings = bindings;
 
@@ -70,6 +70,12 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
   // path-shaped, losing the reason entirely.
   const reason = ["CompileError", "LinkError", "RuntimeError", "TypeError", "AbortError"].includes(e && e.name) ? e.name : "error";
   if (window.lpTrack) window.lpTrack("wasm_load_failed", { reason });
+  // The app draws its own "can't run here" page once it loads; this covers
+  // the browsers and networks where it never does.
+  document.body.style.cssText = "margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;box-sizing:border-box;background:#1a1e24;color:#e6e9ee;text-align:center;font:17px/1.5 system-ui,sans-serif";
+  document.body.innerHTML = '<h1 style="margin:0;font-size:28px">LightPhotos couldn\'t load</h1>'
+    + '<p style="margin:0;max-width:34em">Reload the page to try again. If that doesn\'t help, use the latest Chrome or Edge, or the free desktop app.</p>'
+    + '<a href="/downloads" style="background:#2a6ae0;color:#fff;text-decoration:none;font-weight:600;padding:14px 28px;border-radius:10px">Download the desktop app</a>';
   throw e;
 }
   </script>
@@ -77,8 +83,8 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
        stable, non-hashed filenames by design (see web_worker_pool.rs's
        spawn_worker doc comment), so these two don't need updating on
        redeploy the way the two hashed URLs above do. -->
-  <link rel="modulepreload" href="/app/lightphotos-a5d312524c5261a4.js" crossorigin="anonymous">
-  <link rel="preload" href="/app/lightphotos-a5d312524c5261a4_bg.wasm" crossorigin="anonymous" as="fetch" type="application/wasm">
+  <link rel="modulepreload" href="/app/lightphotos-59be3773597b92b1.js" crossorigin="anonymous">
+  <link rel="preload" href="/app/lightphotos-59be3773597b92b1_bg.wasm" crossorigin="anonymous" as="fetch" type="application/wasm">
 </head>
 <body>
   <!-- winit inserts its own <canvas> here at startup (web_canvas.rs) — the

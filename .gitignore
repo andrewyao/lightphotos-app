@@ -1,4 +1,5 @@
 samples/
+!public/app/samples/
 wasm_decode*
 wasm-decode-probe.html
 node_modules/

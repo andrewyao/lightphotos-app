@@ -198,10 +198,12 @@ function referrerHost(referrer, ownHost) {
 }
 
 const APP_PROPS = {
-  app_page_view: {}, app_started: {}, first_photo_rendered: {}, photo_rated: {}, photo_exported: {},
+  app_page_view: {}, app_started: {}, photo_rated: {}, photo_exported: {},
   wasm_loaded: { ms: "duration" },
   wasm_load_failed: { reason: ["CompileError", "LinkError", "RuntimeError", "TypeError", "AbortError", "error"] },
-  folder_opened: { photo_count_bucket: ["0", "1-99", "100-999", "1000+"] },
+  // "samples" is the app's built-in sample photos, not a folder of the visitor's.
+  folder_opened: { photo_count_bucket: ["0", "1-99", "100-999", "1000+", "samples"] },
+  first_photo_rendered: { photo_count_bucket: ["samples"] },
   develop_edit_applied: { edit_kind: ["adjustment", "auto_tone", "touch_up"] },
   filter_used: { filter_kind: ["rating", "clear"] },
   webgpu_unsupported: { reason: ["api_missing", "adapter_unavailable"] },
