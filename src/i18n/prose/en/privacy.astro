@@ -24,9 +24,10 @@
     loading.
   </p>
   <p>
-    The browser app also records folder opens, rating changes, committed
-    edits (including Auto Adjust), filter changes, successful exports, and
-    categorized decode or export failures. Startup and first-photo timing
+    The browser app also records folder opens (marked when they are our
+    sample photos), rating changes, committed edits (including Auto
+    Adjust), filter changes, successful exports, categorized decode or
+    export failures, and whether your browser is able to run it. Startup and first-photo timing
     help identify reliability problems. First-photo time includes time
     spent choosing a folder; it is not a decode benchmark. Session length
     and photo counts use coarse bands. Error messages are never sent.
@@ -37,13 +38,13 @@
     Counting people normally means giving each browser a lasting identifier
     and storing it. This site doesn&rsquo;t. Instead the server takes your
     IP address, your browser&rsquo;s user-agent string, today&rsquo;s date
-    and a random number generated fresh each morning, and runs the lot
+    and a random number generated fresh each day, and runs the lot
     through a one-way hash. What gets stored is the result &mdash; a short
     pseudonymous string rather than the original IP address.
   </p>
   <p>
     Because the date and that day&rsquo;s random number are both part of
-    the hash, the number representing you changes at midnight and
+    the hash, the number representing you changes at midnight UTC and
     tomorrow&rsquo;s cannot be connected to today&rsquo;s. So it can count
     how many distinct people visited on a given day, and it cannot follow
     anyone from one day to the next. Your IP address and user-agent are
@@ -51,30 +52,80 @@
     down.
   </p>
   <p>
-    Each day&rsquo;s random number is itself deleted after two days. That
+    Each day&rsquo;s random number is itself deleted once it is more than two
+    days old, by a cleanup that runs now and then as events arrive. That
     matters: while it exists, someone holding the database could in
     principle confirm a guess about one specific IP address by recomputing
     the hash. Once it is gone, that stops being possible at all, for
     anyone, permanently &mdash; including for me. Events themselves are
-    deleted after a year.
+    deleted after a year, by the same cleanup.
   </p>
 
   <h2>What is never recorded</h2>
   <ul class="lp-check">
-    <li>No cookies. Your browser keeps only your theme choice and, in the web app, your photo stacks, and neither is sent anywhere</li>
+    <li>No cookies. Your browser keeps your theme choice and, in the web app, your settings and presets, where you left off, your list of folders with a copy of their ratings, flags and labels, and any sample photos you open, with your edits to them. None of it is sent anywhere</li>
     <li>No IP addresses or user-agent strings kept after hashing</li>
     <li>No tracking across days, across sites, or across devices</li>
     <li>No advertising trackers; event storage is hosted by Cloudflare, and data is not sold</li>
     <li>Nothing about your photos &mdash; no filenames, folders, paths or image data, ever</li>
   </ul>
 
-  <h2>The desktop app makes no network requests</h2>
+  <h2>The desktop app sends no usage data</h2>
   <p>
-    This page is about the website. The downloadable app is a different
-    matter, and the answer there is simpler: it does not talk to the
-    network at all. The code that reports anything is compiled only into
-    the browser build. For the desktop build it does not exist &mdash; not
-    disabled by a setting you have to trust, but absent from the binary.
+    Most of this page is about the website. The downloadable app is a
+    different matter: it sends no usage data and no crash reports. The code
+    that reports usage is compiled only into the browser build. For the
+    desktop build it does not exist &mdash; not disabled by a setting you
+    have to trust, but absent from the binary.
+  </p>
+  <p>
+    The desktop app checks for updates on its own. Otherwise it connects to
+    a network only when you use a feature that needs one, such as exporting
+    to your own Immich server. These are all of them:
+  </p>
+  <ul class="lp-article-list">
+    <li>
+      <strong>Update check.</strong>
+      When it starts, if it has not had an answer in the past day, the app
+      asks GitHub for the latest release. It sends its own version number, and
+      GitHub sees your IP address, as any site you visit does. If there is a
+      newer version, it links to our downloads page. You can turn the check
+      off in <strong>Settings</strong>.
+    </li>
+    <li>
+      <strong>Immich export.</strong>
+      The app connects to the server you enter, to check your API key, list
+      your albums and upload the photos you export, with their star ratings.
+      It reconnects when you open the export form with Immich selected.
+    </li>
+    <li>
+      <strong>Generative Fill.</strong>
+      This is off until you enable ComfyUI in <strong>Settings</strong>. The
+      app then looks for ComfyUI on your own computer, or at the server
+      address you enter. When you paint an area, it sends that server the area
+      with some of the photo around it, and your prompt.
+    </li>
+    <li>
+      <strong>Model downloads.</strong>
+      If you click <strong>Download</strong> next to a Generative Fill model,
+      the file comes from Hugging Face.
+    </li>
+    <li>
+      <strong>Open in Maps.</strong>
+      Clicking this link opens Google Maps in your browser at the place the
+      photo was taken, so Google receives those coordinates. The app loads no
+      maps itself.
+    </li>
+    <li>
+      <strong>GPS tracks in iCloud.</strong>
+      On a Mac, if the tracks you import are still in iCloud Drive, the app
+      asks macOS to download them.
+    </li>
+  </ul>
+  <p>
+    You can also connect an AI agent of your own to the desktop app. The app
+    accepts such a connection only from your own computer, but the agent can
+    then see your photos, and what it does with them depends on the agent.
   </p>
   <p>
     The web app, running at <a href="/app.html">/app.html</a>, does report
@@ -82,8 +133,10 @@
     was rated, that an export ran. Those are counts and categories only.
     The number of photos in a folder is recorded as a rough band rather
     than an exact figure, and never the folder, never the filenames, never
-    the images. Your photos are read by the browser on your own machine and
-    are not uploaded, in either version.
+    the images. Your photos are read by the browser on your own machine, and
+    the web app never uploads them. It loads its own files and the sample
+    photos from this site, and its <strong>Open in Maps</strong> link works
+    as described above.
   </p>
 
   <h2>Opting out</h2>

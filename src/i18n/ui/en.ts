@@ -106,12 +106,26 @@ export const en = {
 
   home: {
     title: "LightPhotos — a free, open-source Lightroom alternative for RAW photos",
-    desc: "Cull, rate, edit and export RAW photos fast. A free, open-source alternative to Lightroom for macOS, Windows, Linux and the browser (desktop Chrome or Edge). No subscription, no account, and your photos and edits never leave your computer.",
+    desc: "Cull, rate, edit and export RAW photos fast. A free, open-source alternative to Lightroom for macOS, Windows, Linux and the browser (desktop Chrome or Edge). No subscription, no account, and your photos and edits stay on your computer unless you choose to send them somewhere, such as your own Immich server.",
     tagline: "Cull and edit RAW photos fast.",
-    lede: "A free, open-source Lightroom alternative for macOS, Windows, Linux and the browser (desktop Chrome or Edge). Your photos and edits never leave your computer.",
+    // Title and description shown when a link to the home page is shared.
+    preview: {
+      title: "LightPhotos: cull and edit RAW photos fast",
+      desc: "A free, open-source Lightroom alternative for Mac, Windows, Linux and Chrome. No import, no account.",
+      imageAlt: "The LightPhotos photo grid with star ratings, and the words: Pick your best shots, fast. Free and open source.",
+    },
+    lede: "Open a folder and start picking your best shots. No import, no account, no subscription. LightPhotos is a free, open-source Lightroom alternative for macOS, Windows and Linux, and it runs in Chrome or Edge too.",
+    privacyLine: "Your photos stay on your computer unless you choose to send them somewhere, such as your own Immich server.",
     download: "Download",
     downloadFor: "Download for {os}",
     openInBrowser: "Open in browser",
+    // Names the button on the web app's own home page (`try_samples` in the app's strings).
+    samplesNote: "No photos handy? Choose Try with sample photos.",
+    chromeHint: "Want to try it without installing? Open this page in Chrome or Edge.",
+    phoneNote: "LightPhotos runs on a computer. Send yourself the link.",
+    shareLink: "Share link",
+    linkCopied: "Link copied.",
+    copyThisLink: "Copy this link:",
     github: "GitHub",
     demoOpen: "Play the demo larger",
     demoDialog: "LightPhotos demo",
@@ -151,6 +165,22 @@ export const en = {
         link: "How it works",
       },
     },
+    fit: {
+      title: "Is it right for you?",
+      good: {
+        title: "Good fit",
+        text: "You shoot a lot, want to choose the best frames quickly, and make simple edits.",
+      },
+      notYet: {
+        title: "Not yet",
+        text: "You need lens profiles, perspective correction or keywords.",
+      },
+      camera: {
+        title: "Check your camera first",
+        text: "Nikon High Efficiency files may not open. Fujifilm X-Trans files are fully supported only in the Mac app.",
+        link: "Supported formats",
+      },
+    },
     actionsAria: "Keep exploring",
     blogsCard: {
       title: "Blogs",
@@ -164,7 +194,7 @@ export const en = {
 
   downloads: {
     title: "Download LightPhotos",
-    desc: "Download the LightPhotos desktop app for macOS, Windows and Linux. Native builds for Apple Silicon, x86-64 and ARM64 — free, offline and under 12 MB.",
+    desc: "Download the LightPhotos desktop app for macOS, Windows and Linux. Native builds for Apple Silicon, x86-64 and ARM64 — free, works offline, and about 10 to 20 MB.",
     // The heading is drawn in two weights; the split can fall anywhere in the word.
     headingLead: "Down",
     headingLight: "loads",
@@ -201,7 +231,7 @@ export const en = {
     anotherPlatform: "Looking for another platform?",
     sharedTag: "Nothing here fits?",
     shared: [
-      'On something else entirely? The <a href="/app.html">web app</a> is the same editor, in any browser with WebGPU',
+      'On something else entirely? The <a href="/app.html">web app</a> is the same editor, in Chrome or Edge on a computer',
       'Want release notes or an older version? Every build is on the <a href="https://github.com/andrewyao/lightphotos/releases">GitHub releases page</a>',
       'Found a bug or have an idea? <a href="https://github.com/andrewyao/lightphotos/issues">Open an issue on GitHub</a>',
       "Either way your photos stay on disk. Your edits are saved in a small file inside a .lightphotos subfolder, so if you move a folder somewhere else, all of its edits travel with it",
@@ -320,7 +350,7 @@ export const en = {
   pages: {
     privacy: {
       title: "Privacy — LightPhotos",
-      desc: "What LightPhotos counts on this website, what it deliberately does not, and why the desktop app makes no network requests at all.",
+      desc: "What LightPhotos counts on this website, what it deliberately does not, and when the desktop app connects to a network.",
     },
     terms: {
       title: "Terms — LightPhotos",

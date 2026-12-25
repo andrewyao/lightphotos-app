@@ -12,14 +12,14 @@ export const defaultLocale: Locale = "en";
 // Canonical origin, for the absolute URLs hreflang requires.
 export const SITE = "https://lightphotos.app";
 
-export const localeInfo: Record<Locale, { slug: string; htmlLang: string; name: string }> = {
-  en: { slug: "en", htmlLang: "en", name: "English" },
-  "zh-CN": { slug: "zh-cn", htmlLang: "zh-CN", name: "简体中文" },
-  "zh-TW": { slug: "zh-tw", htmlLang: "zh-TW", name: "繁體中文" },
-  de: { slug: "de", htmlLang: "de", name: "Deutsch" },
-  fr: { slug: "fr", htmlLang: "fr", name: "Français" },
-  ja: { slug: "ja", htmlLang: "ja", name: "日本語" },
-  ko: { slug: "ko", htmlLang: "ko", name: "한국어" },
+export const localeInfo: Record<Locale, { slug: string; htmlLang: string; ogLocale: string; name: string }> = {
+  en: { slug: "en", htmlLang: "en", ogLocale: "en_US", name: "English" },
+  "zh-CN": { slug: "zh-cn", htmlLang: "zh-CN", ogLocale: "zh_CN", name: "简体中文" },
+  "zh-TW": { slug: "zh-tw", htmlLang: "zh-TW", ogLocale: "zh_TW", name: "繁體中文" },
+  de: { slug: "de", htmlLang: "de", ogLocale: "de_DE", name: "Deutsch" },
+  fr: { slug: "fr", htmlLang: "fr", ogLocale: "fr_FR", name: "Français" },
+  ja: { slug: "ja", htmlLang: "ja", ogLocale: "ja_JP", name: "日本語" },
+  ko: { slug: "ko", htmlLang: "ko", ogLocale: "ko_KR", name: "한국어" },
 };
 
 // Value for the optional [...lang] route segment: undefined for English.

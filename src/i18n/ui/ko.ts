@@ -102,12 +102,24 @@ export default {
 
   home: {
     title: "LightPhotos — RAW 사진을 위한 무료 오픈 소스 Lightroom 대안",
-    desc: "RAW 사진을 빠르게 선별하고, 별점을 매기고, 편집하고, 내보내세요. macOS, Windows, Linux, 브라우저(데스크톱 Chrome 또는 Edge)에서 쓸 수 있는 무료 오픈 소스 Lightroom 대안이에요. 구독도 계정도 필요 없고, 사진과 편집 내용은 컴퓨터 밖으로 나가지 않아요.",
+    desc: "RAW 사진을 빠르게 선별하고, 별점을 매기고, 편집하고, 내보내세요. macOS, Windows, Linux, 브라우저(데스크톱 Chrome 또는 Edge)에서 쓸 수 있는 무료 오픈 소스 Lightroom 대안이에요. 구독도 계정도 필요 없고, 내 Immich 서버처럼 다른 곳으로 직접 보내지 않는 한 사진과 편집 내용은 컴퓨터에 그대로 있어요.",
     tagline: "RAW 사진을 빠르게 선별하고 편집하세요.",
-    lede: "macOS, Windows, Linux, 브라우저(데스크톱 Chrome 또는 Edge)에서 쓸 수 있는 무료 오픈 소스 Lightroom 대안이에요. 사진과 편집 내용은 컴퓨터 밖으로 나가지 않아요.",
+    preview: {
+      title: "LightPhotos: RAW 사진을 빠르게 선별하고 편집하세요",
+      desc: "Mac, Windows, Linux, Chrome에서 쓸 수 있는 무료 오픈 소스 Lightroom 대안이에요. 가져오기도, 계정도 필요 없어요.",
+      imageAlt: "별점이 표시된 LightPhotos 사진 그리드와 영어 문구 ‘Pick your best shots, fast. Free and open source.’(가장 잘 나온 사진을 빠르게 고르세요. 무료 오픈 소스.)",
+    },
+    lede: "폴더를 열고 바로 가장 잘 나온 사진을 골라 보세요. 가져오기도, 계정도, 구독도 필요 없어요. LightPhotos는 macOS, Windows, Linux에서 쓸 수 있는 무료 오픈 소스 Lightroom 대안이고, Chrome이나 Edge에서도 실행돼요.",
+    privacyLine: "내 Immich 서버처럼 다른 곳으로 직접 보내지 않는 한 사진은 컴퓨터에 그대로 있어요.",
     download: "다운로드",
     downloadFor: "{os}용 다운로드",
     openInBrowser: "브라우저에서 열기",
+    samplesNote: "지금 쓸 사진이 없나요? ‘샘플 사진으로 사용해 보기’를 선택하세요.",
+    chromeHint: "설치하지 않고 써 보고 싶나요? 이 페이지를 Chrome이나 Edge에서 여세요.",
+    phoneNote: "LightPhotos는 컴퓨터에서 실행돼요. 나에게 링크를 보내 두세요.",
+    shareLink: "링크 공유",
+    linkCopied: "링크를 복사했어요.",
+    copyThisLink: "이 링크를 복사하세요:",
     github: "GitHub",
     demoOpen: "데모를 크게 재생",
     demoDialog: "LightPhotos 데모",
@@ -147,6 +159,22 @@ export default {
         link: "작동 방식",
       },
     },
+    fit: {
+      title: "나에게 맞을까요?",
+      good: {
+        title: "잘 맞아요",
+        text: "사진을 많이 찍고, 가장 잘 나온 사진을 빠르게 골라 간단히 편집하고 싶은 분.",
+      },
+      notYet: {
+        title: "아직은 아니에요",
+        text: "렌즈 프로파일, 원근 보정, 키워드가 필요한 분.",
+      },
+      camera: {
+        title: "먼저 카메라를 확인하세요",
+        text: "Nikon High Efficiency 파일은 열리지 않을 수 있어요. Fujifilm X-Trans 파일은 Mac 앱에서만 완전히 지원돼요.",
+        link: "지원 형식",
+      },
+    },
     actionsAria: "더 둘러보기",
     blogsCard: {
       title: "블로그",
@@ -160,7 +188,7 @@ export default {
 
   downloads: {
     title: "LightPhotos 다운로드",
-    desc: "macOS, Windows, Linux용 LightPhotos 데스크톱 앱을 다운로드하세요. Apple Silicon, x86-64, ARM64용 네이티브 빌드로, 무료이고 오프라인에서 동작하며 용량은 12 MB 미만이에요.",
+    desc: "macOS, Windows, Linux용 LightPhotos 데스크톱 앱을 다운로드하세요. Apple Silicon, x86-64, ARM64용 네이티브 빌드로, 무료이고 오프라인에서 동작하며 용량은 약 10~20 MB예요.",
     // The heading is drawn in two weights; the split can fall anywhere in the word.
     headingLead: "다운",
     headingLight: "로드",
@@ -197,7 +225,7 @@ export default {
     anotherPlatform: "다른 플랫폼을 찾으세요?",
     sharedTag: "맞는 게 없나요?",
     shared: [
-      '전혀 다른 환경인가요? <a href="/app.html">웹 앱</a>은 같은 편집기이고, WebGPU를 지원하는 어떤 브라우저에서든 쓸 수 있어요',
+      '전혀 다른 환경인가요? <a href="/app.html">웹 앱</a>은 같은 편집기이고, 컴퓨터의 Chrome이나 Edge에서 쓸 수 있어요',
       '릴리스 노트나 이전 버전이 필요하세요? 모든 빌드는 <a href="https://github.com/andrewyao/lightphotos/releases">GitHub 릴리스 페이지</a>에 있어요',
       '버그를 찾았거나 아이디어가 있으세요? <a href="https://github.com/andrewyao/lightphotos/issues">GitHub에서 이슈를 열어 주세요</a>',
       "어느 쪽이든 사진은 디스크에 그대로 있어요. 편집 내용은 .lightphotos 하위 폴더 안의 작은 파일에 저장되니, 폴더를 다른 곳으로 옮기면 편집 내용도 함께 따라가요",
@@ -316,7 +344,7 @@ export default {
   pages: {
     privacy: {
       title: "개인정보 — LightPhotos",
-      desc: "LightPhotos가 이 웹사이트에서 무엇을 집계하는지, 의도적으로 무엇을 집계하지 않는지, 그리고 데스크톱 앱이 네트워크 요청을 전혀 보내지 않는 이유를 설명해요.",
+      desc: "LightPhotos가 이 웹사이트에서 무엇을 집계하는지, 의도적으로 무엇을 집계하지 않는지, 그리고 데스크톱 앱이 언제 네트워크에 연결하는지 설명해요.",
     },
     terms: {
       title: "이용 약관 — LightPhotos",

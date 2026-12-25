@@ -45,6 +45,9 @@
 .ph-bold.ph-book-open:before { content: "\e0e6"; }
 .ph-bold.ph-scales:before { content: "\e750"; }
 .ph-bold.ph-terminal-window:before { content: "\eae8"; }
+.ph-bold.ph-check:before { content: "\e182"; }
+.ph-bold.ph-x:before { content: "\e4f6"; }
+.ph-bold.ph-camera:before { content: "\e10e"; }
 
 /* lightphotos.app stylesheet.
  *
@@ -565,6 +568,21 @@ a.lp-version:hover {
   box-shadow: inset 0 0 0 1px var(--border-strong);
 }
 
+.lp-hero-note {
+  max-width: 36rem;
+  margin-top: 0.9rem;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--lp-muted);
+  opacity: 0;
+  animation: lp-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards;
+}
+
+.lp-hero-phone {
+  font-weight: 500;
+  color: var(--lp-ink);
+}
+
 /* A quiet text link beside the two buttons, so it doesn't compete with them. */
 .lp-hero-gh {
   display: inline-flex;
@@ -810,6 +828,12 @@ a.lp-card:focus-visible .lp-go {
   transition: transform 0.2s ease, box-shadow 0.2s ease, background-position 0.3s ease;
 }
 
+button.lp-btn {
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+
 .lp-btn:hover,
 .lp-btn:focus-visible {
   background-position: 100% 0;
@@ -860,7 +884,7 @@ a.lp-card:focus-visible .lp-go {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .lp-glow, .lp-wordmark, .lp-tagline, .lp-lede, .lp-demo, .lp-card, .lp-panel {
+  .lp-glow, .lp-wordmark, .lp-tagline, .lp-lede, .lp-hero-note, .lp-demo, .lp-card, .lp-panel {
     animation: none !important;
     opacity: 1 !important;
     filter: none !important;
@@ -922,6 +946,18 @@ a.lp-card:focus-visible .lp-go {
   }
 }
 
+/* Three tiles under their own heading: one column, then one row. */
+.lp-features--fit {
+  grid-template-columns: 1fr;
+  margin-top: 1.6rem;
+}
+
+@media (min-width: 800px) {
+  .lp-features--fit {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
 /* Icon and heading share the first row, the text spans below. Rows pack at
    the top so a short tile's text lines up with its taller neighbours'. */
 .lp-feature {
@@ -949,6 +985,12 @@ a.lp-card:focus-visible .lp-go {
 .lp-feature > svg {
   width: 26px;
   height: 26px;
+  color: var(--lp-accent);
+}
+
+.lp-feature > i {
+  font-size: 26px;
+  line-height: 1;
   color: var(--lp-accent);
 }
 

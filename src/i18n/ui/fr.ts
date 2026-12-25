@@ -103,12 +103,24 @@ export default {
 
   home: {
     title: "LightPhotos — une alternative libre et gratuite à Lightroom pour les photos RAW",
-    desc: "Triez, notez, retouchez et exportez vos photos RAW rapidement. Une alternative libre et gratuite à Lightroom pour macOS, Windows, Linux et le navigateur (Chrome ou Edge sur ordinateur). Sans abonnement, sans compte, et vos photos et vos retouches ne quittent jamais votre ordinateur.",
+    desc: "Triez, notez, retouchez et exportez vos photos RAW rapidement. Une alternative libre et gratuite à Lightroom pour macOS, Windows, Linux et le navigateur (Chrome ou Edge sur ordinateur). Sans abonnement, sans compte, et vos photos et vos retouches restent sur votre ordinateur, sauf si vous choisissez de les envoyer quelque part, par exemple vers votre propre serveur Immich.",
     tagline: "Triez et retouchez vos photos RAW rapidement.",
-    lede: "Une alternative libre et gratuite à Lightroom pour macOS, Windows, Linux et le navigateur (Chrome ou Edge sur ordinateur). Vos photos et vos retouches ne quittent jamais votre ordinateur.",
+    preview: {
+      title: "LightPhotos : triez et retouchez vos photos RAW rapidement",
+      desc: "Une alternative libre et gratuite à Lightroom pour Mac, Windows, Linux et Chrome. Sans importation, sans compte.",
+      imageAlt: "La grille de photos de LightPhotos avec des notes en étoiles, et le texte anglais « Pick your best shots, fast. Free and open source. » (Choisissez vos meilleures photos, rapidement. Libre et gratuit.)",
+    },
+    lede: "Ouvrez un dossier et commencez à choisir vos meilleures photos. Sans importation, sans compte, sans abonnement. LightPhotos est une alternative libre et gratuite à Lightroom pour macOS, Windows et Linux, qui fonctionne aussi dans Chrome ou Edge.",
+    privacyLine: "Vos photos restent sur votre ordinateur, sauf si vous choisissez de les envoyer quelque part, par exemple vers votre propre serveur Immich.",
     download: "Télécharger",
     downloadFor: "Télécharger pour {os}",
     openInBrowser: "Ouvrir dans le navigateur",
+    samplesNote: "Pas de photos sous la main ? Choisissez « Essayer avec des photos d’exemple ».",
+    chromeHint: "Envie d’essayer sans rien installer ? Ouvrez cette page dans Chrome ou Edge.",
+    phoneNote: "LightPhotos fonctionne sur ordinateur. Envoyez-vous le lien.",
+    shareLink: "Partager le lien",
+    linkCopied: "Lien copié.",
+    copyThisLink: "Copiez ce lien :",
     github: "GitHub",
     demoOpen: "Voir la démo en plus grand",
     demoDialog: "Démo de LightPhotos",
@@ -148,6 +160,22 @@ export default {
         link: "Comment ça marche",
       },
     },
+    fit: {
+      title: "Est-ce fait pour vous ?",
+      good: {
+        title: "Oui, si",
+        text: "Vous photographiez beaucoup, vous voulez choisir vite les meilleures images et faire des retouches simples.",
+      },
+      notYet: {
+        title: "Pas encore, si",
+        text: "Vous avez besoin de profils d’objectif, de correction de perspective ou de mots-clés.",
+      },
+      camera: {
+        title: "Vérifiez d’abord votre appareil",
+        text: "Les fichiers Nikon High Efficiency peuvent ne pas s’ouvrir. Les fichiers Fujifilm X-Trans ne sont entièrement pris en charge que dans l’app Mac.",
+        link: "Formats pris en charge",
+      },
+    },
     actionsAria: "Continuer à explorer",
     blogsCard: {
       title: "Blogs",
@@ -161,7 +189,7 @@ export default {
 
   downloads: {
     title: "Télécharger LightPhotos",
-    desc: "Téléchargez l’app de bureau LightPhotos pour macOS, Windows et Linux. Versions natives pour Apple Silicon, x86-64 et ARM64, gratuites, hors ligne et de moins de 12 Mo.",
+    desc: "Téléchargez l’app de bureau LightPhotos pour macOS, Windows et Linux. Versions natives pour Apple Silicon, x86-64 et ARM64, gratuites, utilisables hors ligne et d’environ 10 à 20 Mo.",
     // The heading is drawn in two weights; the split can fall anywhere in the word.
     headingLead: "Télé",
     headingLight: "chargements",
@@ -198,7 +226,7 @@ export default {
     anotherPlatform: "Vous cherchez une autre plateforme ?",
     sharedTag: "Rien ne convient ?",
     shared: [
-      'Sur autre chose ? L’<a href="/app.html">app web</a> est le même éditeur, dans n’importe quel navigateur avec WebGPU',
+      'Sur autre chose ? L’<a href="/app.html">app web</a> est le même éditeur, dans Chrome ou Edge sur ordinateur',
       'Besoin des notes de version ou d’une version plus ancienne ? Chaque version est sur la <a href="https://github.com/andrewyao/lightphotos/releases">page des versions GitHub</a>',
       'Un bug ou une idée ? <a href="https://github.com/andrewyao/lightphotos/issues">Ouvrez un ticket sur GitHub</a>',
       "Dans tous les cas, vos photos restent sur le disque. Vos retouches sont enregistrées dans un petit fichier, dans un sous-dossier .lightphotos : si vous déplacez un dossier ailleurs, toutes ses retouches le suivent",
@@ -317,7 +345,7 @@ export default {
   pages: {
     privacy: {
       title: "Confidentialité — LightPhotos",
-      desc: "Ce que LightPhotos compte sur ce site web, ce qu’il ne compte volontairement pas, et pourquoi l’app de bureau n’effectue aucune requête réseau.",
+      desc: "Ce que LightPhotos compte sur ce site web, ce qu’il ne compte volontairement pas, et quand l’app de bureau se connecte à un réseau.",
     },
     terms: {
       title: "Conditions — LightPhotos",

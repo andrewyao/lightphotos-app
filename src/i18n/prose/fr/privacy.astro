@@ -26,10 +26,12 @@
     pour quelle plateforme, et si l’app web a fini de se charger.
   </p>
   <p>
-    L’app dans le navigateur enregistre aussi les ouvertures de dossier, les
+    L’app dans le navigateur enregistre aussi les ouvertures de dossier (signalées quand il s’agit
+    de nos photos d’exemple), les
     changements de note, les retouches validées (y compris l’Ajustement
-    auto), les changements de filtre, les exports réussis, et les échecs de
-    décodage ou d’export classés par catégorie. Les temps de démarrage et de
+    auto), les changements de filtre, les exports réussis, les échecs de
+    décodage ou d’export classés par catégorie, et si votre navigateur est
+    capable de l’exécuter. Les temps de démarrage et de
     première photo aident à repérer les problèmes de fiabilité. Le temps de
     première photo inclut le temps passé à choisir un dossier&nbsp;; ce n’est
     pas un test de performance du décodage. La durée de session et le nombre
@@ -42,14 +44,14 @@
     Compter les gens suppose normalement de donner à chaque navigateur un
     identifiant durable et de le stocker. Ce site ne le fait pas. À la place,
     le serveur prend votre adresse IP, la chaîne user-agent de votre
-    navigateur, la date du jour et un nombre aléatoire généré chaque matin,
+    navigateur, la date du jour et un nombre aléatoire généré chaque jour,
     et passe le tout dans une fonction de hachage à sens unique. Ce qui est
     stocké, c’est le résultat&nbsp;: une courte chaîne pseudonyme plutôt que
     l’adresse IP d’origine.
   </p>
   <p>
     Comme la date et le nombre aléatoire du jour font partie du hachage, le
-    numéro qui vous représente change à minuit et celui de demain ne peut pas
+    numéro qui vous représente change à minuit (UTC) et celui de demain ne peut pas
     être relié à celui d’aujourd’hui. Le site peut donc compter combien de
     personnes distinctes sont venues un jour donné, et ne peut suivre
     personne d’un jour à l’autre. Votre adresse IP et votre user-agent
@@ -57,31 +59,85 @@
     écrit nulle part.
   </p>
   <p>
-    Le nombre aléatoire de chaque jour est lui-même supprimé au bout de deux
-    jours. C’est important&nbsp;: tant qu’il existe, quelqu’un qui détiendrait
+    Le nombre aléatoire de chaque jour est lui-même supprimé une fois vieux de
+    plus de deux jours, par un nettoyage qui s’exécute de temps en temps à
+    l’arrivée d’événements. C’est important&nbsp;: tant qu’il existe, quelqu’un qui détiendrait
     la base de données pourrait en principe confirmer une hypothèse sur une
     adresse IP précise en recalculant le hachage. Une fois supprimé, cela
     devient impossible, pour tout le monde, définitivement, y compris pour
-    moi. Les événements eux-mêmes sont supprimés au bout d’un an.
+    moi. Les événements eux-mêmes sont supprimés au bout d’un an, par le
+    même nettoyage.
   </p>
 
   <h2>Ce qui n’est jamais enregistré</h2>
   <ul class="lp-check">
-    <li>Pas de cookies. Votre navigateur ne garde que votre choix de thème et, dans l’app web, vos piles de photos, et rien de tout cela n’est envoyé nulle part</li>
+    <li>Pas de cookies. Votre navigateur garde votre choix de thème et, dans l’app web, vos réglages et préréglages, l’endroit où vous vous êtes arrêté, votre liste de dossiers avec une copie de leurs notes, drapeaux et étiquettes, et les photos d’exemple que vous ouvrez, avec vos retouches. Rien de tout cela n’est envoyé nulle part</li>
     <li>Aucune adresse IP ni chaîne user-agent conservée après le hachage</li>
     <li>Aucun suivi d’un jour à l’autre, d’un site à l’autre ou d’un appareil à l’autre</li>
     <li>Aucun traceur publicitaire&nbsp;; le stockage des événements est hébergé par Cloudflare, et les données ne sont pas vendues</li>
     <li>Rien sur vos photos&nbsp;: ni noms de fichier, ni dossiers, ni chemins, ni données d’image, jamais</li>
   </ul>
 
-  <h2>L’app de bureau n’effectue aucune requête réseau</h2>
+  <h2>L’app de bureau n’envoie aucune donnée d’usage</h2>
   <p>
-    Cette page concerne le site web. L’app à télécharger est une autre
-    affaire, et la réponse y est plus simple&nbsp;: elle ne communique pas du
-    tout avec le réseau. Le code qui signale quoi que ce soit n’est compilé
+    Cette page concerne surtout le site web. L’app à télécharger est une autre
+    affaire&nbsp;: elle n’envoie ni données d’usage ni rapports de plantage.
+    Le code qui signale l’usage n’est compilé
     que dans la version pour navigateur. Dans la version de bureau, il
     n’existe pas&nbsp;: il n’est pas désactivé par un réglage auquel vous
     devriez faire confiance, il est absent du binaire.
+  </p>
+  <p>
+    L’app de bureau recherche les mises à jour d’elle-même. Sinon, elle ne se
+    connecte à un réseau que si vous utilisez une fonction qui en a besoin,
+    par exemple l’export vers votre propre serveur Immich. Les voici toutes&nbsp;:
+  </p>
+  <ul class="lp-article-list">
+    <li>
+      <strong>Recherche de mises à jour.</strong>
+      Au démarrage, si elle n’a pas reçu de réponse au cours des dernières
+      24&nbsp;heures, l’app demande à GitHub la dernière version. Elle envoie
+      son propre numéro de version, et GitHub voit votre adresse IP, comme tout
+      site que vous visitez. S’il existe une version plus récente, elle affiche
+      un lien vers notre page de téléchargement. Vous pouvez désactiver cette
+      recherche dans les <strong>Réglages</strong>.
+    </li>
+    <li>
+      <strong>Export vers Immich.</strong>
+      L’app se connecte au serveur que vous indiquez pour vérifier votre clé
+      d’API, lister vos albums et envoyer les photos que vous exportez, avec
+      leurs notes en étoiles. Elle se reconnecte quand vous ouvrez le
+      formulaire d’export avec Immich sélectionné.
+    </li>
+    <li>
+      <strong>Generative Fill.</strong>
+      Cette fonction est désactivée tant que vous n’activez pas ComfyUI dans les
+      <strong>Réglages</strong>. L’app cherche alors ComfyUI sur votre propre
+      ordinateur, ou à l’adresse de serveur que vous indiquez. Quand vous
+      peignez une zone, elle envoie à ce serveur la zone avec une partie de la
+      photo autour, et votre prompt.
+    </li>
+    <li>
+      <strong>Téléchargement de modèles.</strong>
+      Si vous cliquez sur <strong>Télécharger</strong> à côté d’un modèle de
+      Generative Fill, le fichier vient de Hugging Face.
+    </li>
+    <li>
+      <strong>Ouvrir dans Plans.</strong>
+      Un clic sur ce lien ouvre Google Maps dans votre navigateur à l’endroit où
+      la photo a été prise&nbsp;: Google reçoit donc ces coordonnées. L’app ne
+      charge elle-même aucune carte.
+    </li>
+    <li>
+      <strong>Traces GPS dans iCloud.</strong>
+      Sur Mac, si les traces que vous importez sont encore dans iCloud Drive,
+      l’app demande à macOS de les télécharger.
+    </li>
+  </ul>
+  <p>
+    Vous pouvez aussi connecter votre propre agent IA à l’app de bureau. L’app
+    n’accepte une telle connexion que depuis votre propre ordinateur, mais
+    l’agent peut alors voir vos photos, et ce qu’il en fait dépend de lui.
   </p>
   <p>
     L’app web, accessible à <a href="/app.html">/app.html</a>, signale bien
@@ -90,8 +146,10 @@
     catégories. Le nombre de photos d’un dossier est enregistré sous forme de
     tranche approximative plutôt que de chiffre exact, et jamais le dossier,
     jamais les noms de fichier, jamais les images. Vos photos sont lues par
-    le navigateur sur votre propre machine et ne sont envoyées nulle part,
-    dans l’une comme dans l’autre version.
+    le navigateur sur votre propre machine, et l’app web ne les envoie jamais
+    nulle part. Elle charge ses propres fichiers et les photos d’exemple
+    depuis ce site, et son lien <strong>Ouvrir dans Plans</strong> fonctionne
+    comme décrit plus haut.
   </p>
 
   <h2>Refuser le suivi</h2>
