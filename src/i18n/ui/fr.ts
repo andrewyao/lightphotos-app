@@ -172,7 +172,7 @@ export default {
       },
       camera: {
         title: "Vérifiez d’abord votre appareil",
-        text: "Les fichiers Nikon High Efficiency peuvent ne pas s’ouvrir. Les fichiers Fujifilm X-Trans ne sont entièrement pris en charge que dans l’app Mac.",
+        text: "Les fichiers Nikon High Efficiency peuvent ne pas s’ouvrir. Les fichiers Fujifilm X-Trans peuvent manquer de netteté dans la version pour navigateur.",
         link: "Formats pris en charge",
       },
     },

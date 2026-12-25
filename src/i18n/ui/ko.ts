@@ -171,7 +171,7 @@ export default {
       },
       camera: {
         title: "먼저 카메라를 확인하세요",
-        text: "Nikon High Efficiency 파일은 열리지 않을 수 있어요. Fujifilm X-Trans 파일은 Mac 앱에서만 완전히 지원돼요.",
+        text: "Nikon High Efficiency 파일은 열리지 않을 수 있어요. Fujifilm X-Trans 파일은 브라우저 버전에서 흐릿하게 보일 수 있어요.",
         link: "지원 형식",
       },
     },

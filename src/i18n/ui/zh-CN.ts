@@ -173,7 +173,7 @@ export default {
       },
       camera: {
         title: "先确认你的相机",
-        text: "尼康 High Efficiency 文件可能无法打开。富士 X-Trans 文件只有 Mac 版提供完整支持。",
+        text: "尼康 High Efficiency 文件可能无法打开。富士 X-Trans 文件在浏览器版中可能显得不够清晰。",
         link: "支持的格式",
       },
     },

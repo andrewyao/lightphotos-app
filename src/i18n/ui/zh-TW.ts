@@ -173,7 +173,7 @@ export default {
       },
       camera: {
         title: "先確認你的相機",
-        text: "Nikon High Efficiency 檔案可能無法開啟。Fujifilm X-Trans 檔案只有 Mac 版提供完整支援。",
+        text: "Nikon High Efficiency 檔案可能無法開啟。Fujifilm X-Trans 檔案在瀏覽器版中可能顯得不夠清晰。",
         link: "支援的格式",
       },
     },

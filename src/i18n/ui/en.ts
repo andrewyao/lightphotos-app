@@ -177,7 +177,7 @@ export const en = {
       },
       camera: {
         title: "Check your camera first",
-        text: "Nikon High Efficiency files may not open. Fujifilm X-Trans files are fully supported only in the Mac app.",
+        text: "Nikon High Efficiency files may not open. Fujifilm X-Trans files can look soft in the browser version.",
         link: "Supported formats",
       },
     },

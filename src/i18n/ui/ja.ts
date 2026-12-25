@@ -172,7 +172,7 @@ export default {
       },
       camera: {
         title: "まずカメラを確認",
-        text: "NikonのHigh Efficiencyファイルは開けないことがあります。FujifilmのX-Transファイルに完全に対応しているのはMac版だけです。",
+        text: "NikonのHigh Efficiencyファイルは開けないことがあります。FujifilmのX-Transファイルは、ブラウザ版ではぼやけて見えることがあります。",
         link: "対応フォーマット",
       },
     },

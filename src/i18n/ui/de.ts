@@ -172,7 +172,7 @@ export default {
       },
       camera: {
         title: "Prüfen Sie zuerst Ihre Kamera",
-        text: "Nikon-High-Efficiency-Dateien lassen sich möglicherweise nicht öffnen. Fujifilm-X-Trans-Dateien werden nur in der Mac-App vollständig unterstützt.",
+        text: "Nikon-High-Efficiency-Dateien lassen sich möglicherweise nicht öffnen. Fujifilm-X-Trans-Dateien können in der Browser-Version unscharf wirken.",
         link: "Unterstützte Formate",
       },
     },
