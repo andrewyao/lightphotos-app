@@ -136,7 +136,7 @@ export default {
       },
       fast: {
         title: "高速",
-        text: "GPUでレンダリング。すべてRustで書かれています。macOSのデスクトップ版ではネイティブのRAWデコードに対応。",
+        text: "GPUでレンダリング。大部分はRustで書かれています。macOSのデスクトップ版ではネイティブのRAWデコードに対応。",
         link: "なぜRustなのか",
       },
       formats: {
@@ -214,6 +214,7 @@ export default {
       "linux-x86_64": {
         label: "Linux x86版をダウンロード",
         note: "Ubuntu 26.04以降、Fedora 44以降",
+        olderSystems: 'Ubuntu 24.04やDebian 13など、古いシステムをお使いですか？ChromeまたはEdgeで<a href="/app.html">Webアプリ</a>をお試しください。WebGPUが必要で、Linuxではグラフィックカードによっては動作しません。',
         steps: ["tarballを展開し、中のバイナリを実行します。インストールも設定も不要です。"],
       },
       "linux-arm64": {

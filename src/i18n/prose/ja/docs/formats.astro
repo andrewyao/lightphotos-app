@@ -22,13 +22,13 @@
   iPhoneで撮影される形式で、macOSではAppleのImageIOフレームワークでデコードします。
   Windows版、Linux版、ブラウザ版にはデコーダがありません。
   土台にできる純粋なRust製のHEICデコーダが存在しないためです。
-  そのため、これらではHEICファイルがグリッドには表示されますが、開くことはできません。
+  そのため、これらではHEICファイルがグリッドには表示されますが、開くことはできません。GIFとBMPも同じです。
   JPEGで撮影するか、JPEGに変換しておけば、どのプラットフォームでもフォルダを読めます。
 </p>
 <h2>動作確認済みのカメラ</h2>
 <p>
   RAWへの対応は、ブランドだけでなくカメラのモデルによって決まります。macOS版はAppleのImageIOでRAWをデコードするため、
-  <a href="https://support.apple.com/en-us/122870">Appleのカメラのリスト</a>に載っているものは何でも開けます。
+  <a href="https://support.apple.com/en-us/127493">AppleのmacOS 27向けカメラのリスト</a>に載っているものは何でも開けます。
   Windows版、Linux版、ブラウザ版は、代わりにオープンソースの
   <a href="https://github.com/dnglab/dnglab">rawler</a>デコーダを使います。
   次のファイルは、どちらでも動作を確認しています。
@@ -61,7 +61,7 @@
       </tr>
       <tr>
         <td><strong>Nikon</strong> High Efficiency NEF (Z 8, Z6 III, Z f)</td>
-        <td>対応（macOS 27）</td>
+        <td>対応（macOS 27で検証）</td>
         <td>Linuxとブラウザでは非対応。Windowsでは未検証</td>
       </tr>
       <tr>
@@ -72,12 +72,12 @@
       <tr>
         <td><strong>Fujifilm</strong> X-Trans: X-T5</td>
         <td>対応</td>
-        <td>Linuxでは対応。ブラウザでは開けますが、ぼやけて見えることがあります。Windowsでは未検証</td>
+        <td>Linuxでは対応（ARM64でのみ検証）。ブラウザでは開けますが、ぼやけて見えることがあります。Windowsでは未検証</td>
       </tr>
       <tr>
         <td><strong>Fujifilm</strong> X-Trans: X-T4, X-H2S, X100VI</td>
         <td>対応</td>
-        <td>現在のバージョンでは未検証</td>
+        <td>ブラウザでは開けますが、ぼやけて見えることがあります。WindowsとLinuxでは未検証</td>
       </tr>
       <tr>
         <td><strong>Panasonic</strong> S5II, GH6</td>
@@ -87,7 +87,7 @@
       <tr>
         <td><strong>OM System</strong> OM-5 II</td>
         <td>対応</td>
-        <td>Linuxとブラウザで対応。Windowsでは未検証</td>
+        <td>Linux（ARM64でのみ検証）とブラウザで対応。Windowsでは未検証</td>
       </tr>
       <tr>
         <td><strong>Pentax</strong> K-r（PEFとDNG）</td>
@@ -107,7 +107,7 @@
       <tr>
         <td><strong>Samsung</strong> Galaxy S23 Ultra DNG</td>
         <td>対応</td>
-        <td>Linuxとブラウザで対応。ただし、50MPのテストファイルは約2段暗く表示されました。Windowsでは未検証</td>
+        <td>Linux（ARM64でのみ検証）とブラウザで対応。ただし、50MPのテストファイルは約2段暗く表示されました。Windowsでは未検証</td>
       </tr>
     </tbody>
   </table>
@@ -115,7 +115,9 @@
 
 <p>
   NikonのHigh Efficiencyファイルは、Linuxとブラウザでは開けません。これらで使う場合は、
-  ロスレス圧縮のNEFで撮影してください。Macでは、macOS 27でのみ検証しました。これらのブランドの未検証のカメラも、
+  ロスレス圧縮のNEFで撮影してください。Macでは、macOS 27でアプリを使って検証しました。
+  macOS 26.5.2では、Z fのファイル1つが<a href="/blogs/raw-camera-support.html">デコーダのテスト</a>に合格していますが、アプリ全体のテストではありません。
+  これらのブランドの未検証のカメラも、
   たいていは動作しますが、お使いのmacOSや現在のrawlerのリリースより後に発売されたカメラは、
   開けない場合があります。
 </p>

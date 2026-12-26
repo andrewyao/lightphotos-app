@@ -135,7 +135,7 @@ export default {
       },
       fast: {
         title: "빠른 속도",
-        text: "GPU로 렌더링하고, 전부 Rust로 작성했어요. macOS 데스크톱에서는 네이티브 RAW 디코딩을 써요.",
+        text: "GPU로 렌더링하고, 대부분 Rust로 작성했어요. macOS 데스크톱에서는 네이티브 RAW 디코딩을 써요.",
         link: "Rust를 쓰는 이유",
       },
       formats: {
@@ -213,6 +213,7 @@ export default {
       "linux-x86_64": {
         label: "Linux x86용 다운로드",
         note: "Ubuntu 26.04+, Fedora 44+",
+        olderSystems: 'Ubuntu 24.04나 Debian 13처럼 더 오래된 시스템인가요? Chrome이나 Edge에서 <a href="/app.html">웹 앱</a>을 써 보세요. WebGPU가 필요한데, Linux에서는 그래픽 카드에 따라 작동하지 않을 수 있어요.',
         steps: ["tarball의 압축을 풀고 안에 있는 실행 파일을 실행하세요. 설치할 것도, 설정할 것도 없어요."],
       },
       "linux-arm64": {

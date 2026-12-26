@@ -32,7 +32,7 @@ const { lang } = Astro.props as LanguageProps;
 
       <h2>What you get</h2>
       <ul class="lp-article-list">
-        <li><strong>Fast culling.</strong> Rate a shoot from the keyboard with 0&ndash;5 stars, pick and reject flags and colour labels, check focus at 100% with Space, and filter by rating, flag or label.</li>
+        <li><strong>Fast culling.</strong> Rate a shoot from the keyboard with 0&ndash;5 stars, pick and reject flags and colour labels, press Space to zoom in and check focus (2&times; the fitted size, then 100%), and filter by rating, flag or label.</li>
         <li><strong>Non-destructive RAW editing.</strong> Exposure, tone, tone curve, white balance, texture, clarity, dehaze, vibrance, a colour mixer, colour grading, sharpening, denoise, vignette, grain, spot removal and Auto Adjust, rendered on the GPU.</li>
         <li><strong>Plain folders.</strong> No import and no database. Edits live in a <code>.lightphotos</code> folder beside your photos, so they back up and sync with everything else.</li>
         <li><strong>Export.</strong> JPEG, PNG, 16-bit TIFF, WebP or AVIF at the size you choose, or straight to your own <a href="/blogs/exporting-to-your-own-immich-server.html">Immich server</a>.</li>
@@ -94,7 +94,7 @@ const { lang } = Astro.props as LanguageProps;
             </tr>
             <tr>
               <th scope="row">Runs in browser</th>
-              <td class="lp-compare-pick">Yes,<br />in Chrome</td>
+              <td class="lp-compare-pick">Yes, in Chrome<br />or Edge</td>
               <td>No</td>
               <td>No</td>
             </tr>
@@ -108,7 +108,7 @@ const { lang } = Astro.props as LanguageProps;
         <li>On ARM64: Ubuntu 24.04+, Debian 13+, Fedora 40+, or similar.</li>
         <li>Distributed as a <code>.tar.gz</code>. Unpack and run, nothing to install system-wide.</li>
         <li>RAW decoding on Linux uses the open-source rawler decoder. Tested Sony, Canon, lossless Nikon, Fujifilm GFX, Panasonic, Pentax and Leica files open fully, as do iPhone ProRAW and Pixel DNGs.</li>
-        <li>A Fujifilm X-T5 file opens and can be edited. It is the only X-Trans file tested, on the ARM64 build. OM System OM-5 II and Samsung Galaxy S23 Ultra files open and can be edited, but a 50 MP Galaxy test file looked about two stops too dark. Nikon High Efficiency NEF files do not open. The full list is on <a href="/docs/formats.html">tested cameras</a>.</li>
+        <li>A Fujifilm X-T5 file opens and can be edited. It is the only X-Trans file tested on Linux. OM System OM-5 II and Samsung Galaxy S23 Ultra files open and can be edited, but a 50 MP Galaxy test file looked about two stops too dark. Nikon High Efficiency NEF files do not open. All these files were tested on the ARM64 build only. The full list is on <a href="/docs/formats.html">tested cameras</a>.</li>
       </ul>
 
       <h2>Get it</h2>

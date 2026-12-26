@@ -63,10 +63,16 @@
 </p>
 <p>
   LightPhotos relit un dossier chaque fois que vous ouvrez la page
-  Préréglages, donc les préréglages que vous y ajoutez apparaissent. Un
-  réglage Lightroom pour lequel LightPhotos n’a pas de curseur est laissé de
-  côté&nbsp;: maintenez le pointeur sur un préréglage de dossier pour voir ce
-  qu’il ne peut pas transmettre. Les profils, les rendus et les
+  Préréglages, donc les préréglages que vous y ajoutez apparaissent. Certains
+  réglages Lightroom sont laissés de côté. Maintenez le pointeur sur un
+  préréglage pour voir s’il définit l’un de ces quatre réglages&nbsp;: une
+  balance des blancs fixe (<code>Temperature</code> et <code>Tint</code>), la réduction
+  du bruit de couleur (<code>ColorNoiseReduction</code>, si elle diffère de la valeur
+  par défaut de Lightroom, 25) ou un angle de recadrage (<code>CropAngle</code>). La
+  note indique aussi un réglage dont la valeur n’a pas pu être lue. Les autres
+  réglages que LightPhotos ne prend pas en charge sont laissés de côté sans note, par exemple les corrections d’objectif,
+  la perspective, la courbe paramétrique, l’étalonnage de l’appareil photo, le
+  profil de l’appareil photo et les masques. Les profils, les rendus et les
   fichiers illisibles sont ignorés, et le bas de la page indique combien.
   Une analyse descend sur huit niveaux de dossiers et lit jusqu’à
   5&nbsp;000 fichiers par dossier de préréglages.
