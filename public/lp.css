@@ -2003,6 +2003,12 @@ pre.lp-code {
     overflow-wrap: anywhere;
   }
 
+  /* Some mouse actions are too long for one line on a phone. */
+  .lp-docs-layout .lp-compare kbd {
+    white-space: normal;
+    word-break: keep-all;
+  }
+
   /* Chinese and Japanese can break after any character, so a long second
      column would squeeze the first to one or two characters a line. */
   .lp-docs-layout .lp-compare td:first-child:nth-last-child(2) {
