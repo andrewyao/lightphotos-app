@@ -447,8 +447,9 @@ body {
 
 .lp-site-footer {
   display: flex;
+  flex-wrap: wrap;
   justify-content: flex-end;
-  gap: 1rem;
+  gap: 0.4rem 1rem;
   padding: 0 clamp(1.25rem, 4vw, 2.5rem) 1.75rem;
 }
 
@@ -500,6 +501,15 @@ a.lp-version:hover {
   z-index: -1;
   opacity: 0;
   animation: lp-bloom 2s ease-out 0.1s forwards;
+}
+
+/* A glow wider than the screen makes phones slide sideways, even with the
+   body's overflow hidden. */
+@media (max-width: 980px) {
+  .lp-glow,
+  .lp-hero-compact .lp-glow {
+    max-width: 100vw;
+  }
 }
 
 .lp-wordmark {
@@ -1187,7 +1197,7 @@ a.lp-split-card:focus-visible {
   flex: 1 1 min(20rem, 100%);
   margin: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
   gap: 0.65rem 1.6rem;
 }
 

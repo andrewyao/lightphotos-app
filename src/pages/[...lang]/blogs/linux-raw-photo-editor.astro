@@ -104,10 +104,11 @@ const { lang } = Astro.props as LanguageProps;
 
       <h2>Requirements and limits</h2>
       <ul class="lp-article-list">
-        <li>Ubuntu 24.04+, Debian 13+, Fedora 40+, or similar, on x86-64 or ARM64.</li>
+        <li>On x86-64: Ubuntu 26.04+, Fedora 44+, or another system with glibc 2.43 or newer.</li>
+        <li>On ARM64: Ubuntu 24.04+, Debian 13+, Fedora 40+, or similar.</li>
         <li>Distributed as a <code>.tar.gz</code>. Unpack and run, nothing to install system-wide.</li>
         <li>RAW decoding on Linux uses the open-source rawler decoder. Tested Sony, Canon, lossless Nikon, Fujifilm GFX, Panasonic, Pentax and Leica files open fully, as do iPhone ProRAW and Pixel DNGs.</li>
-        <li>A Fujifilm X-T5 file opens and can be edited. It is the only X-Trans file tested, on the ARM64 build. Nikon High Efficiency NEF, the OM System OM-5 II and Samsung Galaxy DNGs do not open. The full list is on <a href="/docs/formats.html">tested cameras</a>.</li>
+        <li>A Fujifilm X-T5 file opens and can be edited. It is the only X-Trans file tested, on the ARM64 build. OM System OM-5 II and Samsung Galaxy S23 Ultra files open and can be edited, but a 50 MP Galaxy test file looked about two stops too dark. Nikon High Efficiency NEF files do not open. The full list is on <a href="/docs/formats.html">tested cameras</a>.</li>
       </ul>
 
       <h2>Get it</h2>

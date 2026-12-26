@@ -156,7 +156,7 @@ export default {
       },
       export: {
         title: "Export & Immich",
-        text: "Exportieren Sie fertige Fotos als JPEGs in einen anderen lokalen Ordner oder auf Ihren eigenen Immich-Server (nur Desktop).",
+        text: "Exportieren Sie fertige Fotos als JPEG, PNG, TIFF oder WebP in einen lokalen Ordner. Die Desktop-App kann außerdem AVIF schreiben und auf Ihren eigenen Immich-Server hochladen.",
         link: "So funktioniert es",
       },
     },
@@ -206,14 +206,14 @@ export default {
       "windows-x86_64": {
         label: "Für Windows herunterladen",
         steps: [
-          "Entpacken Sie das Archiv an einen beliebigen Ort. Darin liegt eine einzelne lightphotos.exe, ganz ohne Installationsprogramm.",
+          "Entpacken Sie das Archiv an einen beliebigen Ort. Es gibt kein Installationsprogramm: lightphotos.exe ist die App.",
           "SmartScreen warnt beim ersten Start vor einem unbekannten Herausgeber.",
-          "Wählen Sie „Weitere Informationen“ und dann „Trotzdem ausführen“. Danach sehen Sie die Warnung nicht mehr.",
+          "Wählen Sie „Weitere Informationen“ und dann „Trotzdem ausführen“.",
         ],
       },
       "linux-x86_64": {
         label: "Für Linux x86 herunterladen",
-        note: "Ubuntu 24.04+, Debian 13, Fedora 40+",
+        note: "Ubuntu 26.04+, Fedora 44+",
         steps: ["Entpacken Sie das Tarball und starten Sie die Binärdatei darin. Nichts zu installieren, nichts zu konfigurieren."],
       },
       "linux-arm64": {

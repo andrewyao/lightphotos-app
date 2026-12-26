@@ -156,7 +156,7 @@ export default {
       },
       export: {
         title: "書き出しとImmich",
-        text: "仕上げた写真を、別のローカルフォルダまたは自分のImmichサーバに、JPEGとして書き出せます（デスクトップ版のみ）。",
+        text: "仕上げた写真を、JPEG、PNG、TIFF、WebPとしてローカルフォルダに書き出せます。デスクトップ版では、AVIFでの書き出しと、自分のImmichサーバへのアップロードもできます。",
         link: "しくみ",
       },
     },
@@ -206,14 +206,14 @@ export default {
       "windows-x86_64": {
         label: "Windows版をダウンロード",
         steps: [
-          "アーカイブを好きな場所に解凍します。中には lightphotos.exe が1つあるだけで、インストーラはありません。",
+          "アーカイブを好きな場所に解凍します。インストーラはありません。lightphotos.exe がアプリ本体です。",
           "初回起動時、SmartScreenが未確認の発行元について警告します。",
-          "「詳細情報」を選び、「実行」をクリックします。次回以降は表示されません。",
+          "「詳細情報」を選び、「実行」をクリックします。",
         ],
       },
       "linux-x86_64": {
         label: "Linux x86版をダウンロード",
-        note: "Ubuntu 24.04以降、Debian 13、Fedora 40以降",
+        note: "Ubuntu 26.04以降、Fedora 44以降",
         steps: ["tarballを展開し、中のバイナリを実行します。インストールも設定も不要です。"],
       },
       "linux-arm64": {

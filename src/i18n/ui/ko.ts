@@ -155,7 +155,7 @@ export default {
       },
       export: {
         title: "내보내기 & Immich",
-        text: "완성한 사진을 JPEG로 다른 로컬 폴더나 직접 운영하는 Immich 서버로 내보내요 (데스크톱 전용).",
+        text: "완성한 사진을 JPEG, PNG, TIFF, WebP로 로컬 폴더에 내보내요. 데스크톱 앱에서는 AVIF로 저장하거나 직접 운영하는 Immich 서버에 업로드할 수도 있어요.",
         link: "작동 방식",
       },
     },
@@ -205,14 +205,14 @@ export default {
       "windows-x86_64": {
         label: "Windows용 다운로드",
         steps: [
-          "압축 파일을 원하는 곳에 풀어요. 안에는 lightphotos.exe 하나만 있고, 따로 설치할 필요는 없어요.",
+          "압축 파일을 원하는 곳에 풀어요. 설치 프로그램은 없어요. lightphotos.exe가 바로 앱이에요.",
           "처음 실행하면 SmartScreen이 확인되지 않은 게시자라고 경고해요.",
-          "추가 정보를 선택한 다음 실행을 누르세요. 다시는 나타나지 않아요.",
+          "추가 정보를 선택한 다음 실행을 누르세요.",
         ],
       },
       "linux-x86_64": {
         label: "Linux x86용 다운로드",
-        note: "Ubuntu 24.04+, Debian 13, Fedora 40+",
+        note: "Ubuntu 26.04+, Fedora 44+",
         steps: ["tarball의 압축을 풀고 안에 있는 실행 파일을 실행하세요. 설치할 것도, 설정할 것도 없어요."],
       },
       "linux-arm64": {

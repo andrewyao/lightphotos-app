@@ -157,7 +157,7 @@ export default {
       },
       export: {
         title: "导出与 Immich",
-        text: "把完成的照片导出为 JPEG，放到另一个本地文件夹，或你自己的 Immich 服务器（仅限桌面版）。",
+        text: "把完成的照片导出为 JPEG、PNG、TIFF 或 WebP，存到本地文件夹。桌面版还可以导出 AVIF，并上传到你自己的 Immich 服务器。",
         link: "工作原理",
       },
     },
@@ -207,14 +207,14 @@ export default {
       "windows-x86_64": {
         label: "下载 Windows 版",
         steps: [
-          "把压缩包解压到任意位置。里面只有一个 lightphotos.exe，不用经过安装程序。",
+          "把压缩包解压到任意位置。没有安装程序，lightphotos.exe 就是应用本身。",
           "第一次运行时，SmartScreen 会提示发布者未被识别。",
-          "选择“更多信息”，再选择“仍要运行”。以后不会再看到这个提示。",
+          "选择“更多信息”，再选择“仍要运行”。",
         ],
       },
       "linux-x86_64": {
         label: "下载 Linux x86 版",
-        note: "Ubuntu 24.04+, Debian 13, Fedora 40+",
+        note: "Ubuntu 26.04+, Fedora 44+",
         steps: ["解压 tarball，运行里面的可执行文件。无需安装，无需配置。"],
       },
       "linux-arm64": {
