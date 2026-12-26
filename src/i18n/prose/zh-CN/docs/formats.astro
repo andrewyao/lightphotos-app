@@ -21,13 +21,13 @@
   <strong>HEIC 是因平台而异的那一个。</strong>它是 iPhone 拍摄的格式，
   在 macOS 上通过 Apple 自己的 ImageIO 框架解码。Windows、Linux 和浏览器版没有它的解码器，
   因为不存在可以用来构建它们的纯 Rust HEIC 解码器，
-  所以在这些平台上，HEIC 文件会出现在网格中，但无法打开。拍摄时直接用 JPEG，或事后转换成 JPEG，
+  所以在这些平台上，HEIC 文件会出现在网格中，但无法打开，GIF 和 BMP 文件也是如此。拍摄时直接用 JPEG，或事后转换成 JPEG，
   可以让文件夹在每个平台上都能读取。
 </p>
 <h2>已测试的相机</h2>
 <p>
   RAW 支持取决于相机型号，而不仅仅是品牌。macOS 版通过 Apple 的 ImageIO 解码 RAW，
-  所以 <a href="https://support.apple.com/en-us/122870">Apple 的相机列表</a>
+  所以 <a href="https://support.apple.com/en-us/127493">Apple 的 macOS 27 相机列表</a>
   涵盖的机型它都能打开。Windows、Linux 和浏览器版则使用开源的
   <a href="https://github.com/dnglab/dnglab">rawler</a> 解码器。
   下面是在两边都测试过的文件：
@@ -60,7 +60,7 @@
       </tr>
       <tr>
         <td><strong>Nikon</strong> High Efficiency NEF (Z 8, Z6 III, Z f)</td>
-        <td>是，在 macOS 27 上</td>
+        <td>是，已在 macOS 27 上测试</td>
         <td>在 Linux 和浏览器中不支持。未在 Windows 上测试</td>
       </tr>
       <tr>
@@ -76,7 +76,7 @@
       <tr>
         <td><strong>Fujifilm</strong> X-Trans: X-T4, X-H2S, X100VI</td>
         <td>是</td>
-        <td>未用当前版本测试</td>
+        <td>在浏览器中可以打开，但可能显得不够清晰。未在 Windows 和 Linux 上测试</td>
       </tr>
       <tr>
         <td><strong>Panasonic</strong> S5II, GH6</td>
@@ -86,7 +86,7 @@
       <tr>
         <td><strong>OM System</strong> OM-5 II</td>
         <td>是</td>
-        <td>在 Linux 和浏览器中支持。未在 Windows 上测试</td>
+        <td>在 Linux（仅在 ARM64 上测试）和浏览器中支持。未在 Windows 上测试</td>
       </tr>
       <tr>
         <td><strong>Pentax</strong> K-r（PEF 和 DNG）</td>
@@ -106,7 +106,7 @@
       <tr>
         <td><strong>Samsung</strong> Galaxy S23 Ultra DNG</td>
         <td>是</td>
-        <td>在 Linux 和浏览器中支持，但一个 5000 万像素的测试文件显示偏暗约两档。未在 Windows 上测试</td>
+        <td>在 Linux（仅在 ARM64 上测试）和浏览器中支持，但一个 5000 万像素的测试文件显示偏暗约两档。未在 Windows 上测试</td>
       </tr>
     </tbody>
   </table>
@@ -114,7 +114,8 @@
 
 <p>
   Nikon 的 High Efficiency 文件在 Linux 和浏览器中无法打开；如果你使用这些版本，请拍摄无损压缩的 NEF。
-  在 Mac 上，只在 macOS 27 上测试过。
+  在 Mac 上，我们在 macOS 27 上用应用测试过这些文件。在 macOS 26.5.2 上，一个 Z f 文件通过了<a href="/blogs/raw-camera-support.html">解码器测试</a>，
+  但那并不是对整个应用的测试。
   这些品牌中未测试的相机通常也能用，但在你这份 macOS 或当前 rawler 版本发布之后才推出的相机，
   可能无法使用。
 </p>

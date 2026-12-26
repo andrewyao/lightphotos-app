@@ -151,6 +151,9 @@ const osCss = [...new Set(builds.map((b) => b.os))]
             <span class="lp-meta">{downloadSize(b.file)}</span>
           </div>
           {"note" in text && <p class="lp-dl-req">{text.note}</p>}
+          {/* v0.1.41's x86-64 Linux build needs glibc 2.43. Once a release runs
+              on older systems, delete this line and `olderSystems` in src/i18n/ui. */}
+          {"olderSystems" in text && <p class="lp-dl-req" set:html={text.olderSystems} />}
           <ol class="lp-steps">
             {text.steps.map((step) => <li>{step}</li>)}
           </ol>

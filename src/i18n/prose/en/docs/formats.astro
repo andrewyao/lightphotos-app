@@ -24,14 +24,15 @@
   iPhones shoot, and on macOS it decodes through Apple's own ImageIO
   framework. The Windows, Linux and browser builds have no decoder for it
   &mdash; no pure-Rust HEIC decoder exists to build them on &mdash; so
-  there, HEIC files appear in the grid but do not open. Shooting or converting to JPEG keeps a folder readable on
+  there, HEIC files appear in the grid but do not open. GIF and BMP
+  files do the same. Shooting or converting to JPEG keeps a folder readable on
   every platform.
 </p>
 <h2>Tested cameras</h2>
 <p>
   RAW support depends on the camera model, not just the brand. The macOS
   build decodes RAW through Apple's ImageIO, so it opens whatever
-  <a href="https://support.apple.com/en-us/122870">Apple's camera list</a>
+  <a href="https://support.apple.com/en-us/127493">Apple's camera list for macOS 27</a>
   covers. The Windows, Linux and browser builds use the open-source
   <a href="https://github.com/dnglab/dnglab">rawler</a> decoder instead.
   These are the files tested on both:
@@ -64,7 +65,7 @@
       </tr>
       <tr>
         <td><strong>Nikon</strong> High Efficiency NEF (Z 8, Z6 III, Z f)</td>
-        <td>Yes, on macOS 27</td>
+        <td>Yes, tested on macOS 27</td>
         <td>No on Linux or in the browser. Windows not tested.</td>
       </tr>
       <tr>
@@ -80,7 +81,7 @@
       <tr>
         <td><strong>Fujifilm</strong> X-Trans: X-T4, X-H2S, X100VI</td>
         <td>Yes</td>
-        <td>Not tested with the current version</td>
+        <td>Opens in the browser but can look soft. Windows and Linux not tested.</td>
       </tr>
       <tr>
         <td><strong>Panasonic</strong> S5II, GH6</td>
@@ -90,7 +91,7 @@
       <tr>
         <td><strong>OM System</strong> OM-5 II</td>
         <td>Yes</td>
-        <td>Yes on Linux and in the browser. Windows not tested.</td>
+        <td>Yes on Linux (tested on ARM64 only) and in the browser. Windows not tested.</td>
       </tr>
       <tr>
         <td><strong>Pentax</strong> K-r (PEF and DNG)</td>
@@ -110,7 +111,7 @@
       <tr>
         <td><strong>Samsung</strong> Galaxy S23 Ultra DNG</td>
         <td>Yes</td>
-        <td>Yes on Linux and in the browser, but a 50 MP test file looked about two stops too dark. Windows not tested.</td>
+        <td>Yes on Linux (tested on ARM64 only) and in the browser, but a 50 MP test file looked about two stops too dark. Windows not tested.</td>
       </tr>
     </tbody>
   </table>
@@ -118,8 +119,9 @@
 
 <p>
   Nikon's High Efficiency files do not open on Linux or in the browser; shoot
-  lossless compressed NEF if you use either. On the Mac they were tested only
-  on macOS 27. Untested cameras from these brands will usually work, but a
+  lossless compressed NEF if you use either. On the Mac the app was
+  tested with them on macOS 27. On macOS 26.5.2, one Z f file passed a
+  <a href="/blogs/raw-camera-support.html">decoder test</a>, which did not test the whole app. Untested cameras from these brands will usually work, but a
   camera released after your copy of macOS or after the current rawler release may not.
 </p>
 <p>

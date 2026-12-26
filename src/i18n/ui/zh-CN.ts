@@ -137,7 +137,7 @@ export default {
       },
       fast: {
         title: "快速",
-        text: "在 GPU 上渲染。完全用 Rust 编写。在 macOS 桌面版上使用原生 RAW 解码。",
+        text: "在 GPU 上渲染。主要用 Rust 编写。在 macOS 桌面版上使用原生 RAW 解码。",
         link: "为什么选 Rust",
       },
       formats: {
@@ -215,6 +215,7 @@ export default {
       "linux-x86_64": {
         label: "下载 Linux x86 版",
         note: "Ubuntu 26.04+, Fedora 44+",
+        olderSystems: '系统较旧，例如 Ubuntu 24.04 或 Debian 13？可以在 Chrome 或 Edge 中试用<a href="/app.html">网页版</a>。它需要 WebGPU，而在 Linux 上并非所有显卡都支持。',
         steps: ["解压 tarball，运行里面的可执行文件。无需安装，无需配置。"],
       },
       "linux-arm64": {
