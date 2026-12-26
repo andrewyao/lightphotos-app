@@ -1977,6 +1977,23 @@ pre.lp-code {
   gap: 2rem;
 }
 
+/* Auto margins make the article as wide as its content, so a table could
+   push the page past a phone's screen. */
+.lp-docs-layout .lp-article {
+  width: 100%;
+}
+
+/* Tables here have two or three columns, which fit a phone once they wrap. */
+@media (max-width: 34rem) {
+  .lp-docs-layout .lp-compare {
+    min-width: 0;
+  }
+
+  .lp-docs-layout .lp-compare code {
+    overflow-wrap: anywhere;
+  }
+}
+
 .lp-docs-nav-title {
   font-size: 0.7rem;
   font-weight: 700;
