@@ -1,6 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { webAppHref } from "../../i18n/locales";
+import { canonicalUrl, webAppHref } from "../../i18n/locales";
 import { languagePaths, type LanguageProps } from "../../i18n/routes";
 import { ui } from "../../i18n/ui";
 
@@ -9,12 +9,14 @@ const { lang } = Astro.props as LanguageProps;
 const t = ui(lang).home;
 const f = t.features;
 ---
-<Base title={t.title} desc={t.desc} lang={lang} path="/">
+<Base title={t.title} desc={t.desc} preview={t.preview} lang={lang} path="/">
   <style is:inline>
-    /* No WebGPU means the web build cannot run, so the browser button goes and
-       only Download is left. Decided by the script below, never by default, so
-       a visitor with JS off still sees both. */
-    :root[data-lp-webgpu="0"] [data-needs-webgpu] {
+    /* Phones and tablets get a link to send to a computer in place of the two
+       buttons. Decided by the script below, never by default, so a visitor
+       with JS off still gets the buttons. */
+    :root:not([data-lp-handheld]) [data-handheld-only],
+    :root[data-lp-handheld] [data-desktop-only],
+    :root[data-lp-chromium] [data-not-chromium] {
       display: none;
     }
   </style>
@@ -41,16 +43,13 @@ const f = t.features;
     if (id) document.documentElement.setAttribute("data-lp-os", id);
     else document.documentElement.removeAttribute("data-lp-os");
 
-    // The web build needs WebGPU, so the Web card only stays when the browser
-    // can actually run it. navigator.gpu is the API test; Firefox, Safari and
-    // phones/tablets are also excluded by name, because the web app is only
-    // offered on desktop Chromium browsers today -- see the copy on the Web
-    // card itself. Written before the card is parsed, so nothing flashes first.
-    var isSafari = /Safari/.test(ua) && !/Chrome|Chromium|Edg|OPR/.test(ua);
-    var noWebgpu = !navigator.gpu ||
-                   /Firefox|FxiOS|Android|iPhone|iPad|iPod/.test(ua) ||
-                   isSafari;
-    document.documentElement.setAttribute("data-lp-webgpu", noWebgpu ? "0" : "1");
+    // iPadOS calls itself a Mac, but no Mac has a touch screen.
+    var handheld = /Android|iPhone|iPad|iPod/.test(ua) ||
+                   (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    if (handheld) document.documentElement.setAttribute("data-lp-handheld", "");
+
+    // Chrome or Edge without WebGPU must not be told to switch to Chrome.
+    if (/Chrome\//.test(ua)) document.documentElement.setAttribute("data-lp-chromium", "");
   })();
   </script>
 
@@ -61,11 +60,17 @@ const f = t.features;
         <div class="lp-hero-copy">
           <h1 class="lp-tagline">{t.tagline}</h1>
           <p class="lp-lede">{t.lede}</p>
+          <p class="lp-hero-note">{t.privacyLine}</p>
+          <p class="lp-hero-note lp-hero-phone" data-handheld-only>{t.phoneNote}</p>
           <div class="lp-hero-cta">
-            <a class="lp-btn lp-hero-dl" href="/downloads.html" data-dl-for={t.downloadFor}>{t.download}</a>
-            <a class="lp-btn lp-btn--ghost" href={webAppHref(lang)} data-needs-webgpu>{t.openInBrowser}</a>
+            <a class="lp-btn lp-hero-dl" href="/downloads.html" data-dl-for={t.downloadFor} data-desktop-only>{t.download}</a>
+            <a class="lp-btn lp-btn--ghost" href={webAppHref(lang)} data-needs-webapp data-desktop-only>{t.openInBrowser}</a>
+            <button class="lp-btn lp-hero-share" type="button" data-url={canonicalUrl(lang, "/")} data-handheld-only>{t.shareLink}</button>
             <a class="lp-hero-gh" href="https://github.com/andrewyao/lightphotos" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.5 11.5 0 0 0-3.64 22.4c.58.1.79-.25.79-.56v-2.23c-3.22.7-3.9-1.37-3.9-1.37-.52-1.34-1.28-1.7-1.28-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.57-.29-5.27-1.28-5.27-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.71 5.38-5.29 5.67.42.36.79 1.07.79 2.16v3.26c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .7Z"/></svg>{t.github}</a>
           </div>
+          <p class="lp-hero-note" data-needs-webapp data-desktop-only>{t.samplesNote}</p>
+          <p class="lp-hero-note" data-lacks-webapp data-desktop-only data-not-chromium>{t.chromeHint}</p>
+          <p class="lp-hero-note lp-share-status" role="status" data-copied={t.linkCopied} data-copy-this={t.copyThisLink} data-handheld-only></p>
           <script is:inline>
           // Names the visitor's platform on the Download button, before first
           // paint. Crawlers, phones and no-JS visitors keep the generic label.
@@ -74,6 +79,35 @@ const f = t.features;
             var os = OS[document.documentElement.getAttribute("data-lp-os")];
             var btn = document.querySelector(".lp-hero-dl");
             if (os) btn.textContent = btn.getAttribute("data-dl-for").replace("{os}", os);
+          })();
+
+          // The phone's share sheet, else the clipboard, else the bare link to
+          // copy by hand. Closing the share sheet is a choice, not a failure.
+          (function () {
+            var btn = document.querySelector(".lp-hero-share");
+            var status = document.querySelector(".lp-share-status");
+            var url = btn.getAttribute("data-url");
+
+            function showLink() {
+              var link = document.createElement("a");
+              link.href = link.textContent = url;
+              status.textContent = status.getAttribute("data-copy-this") + " ";
+              status.appendChild(link);
+            }
+            function copy() {
+              if (!navigator.clipboard) return showLink();
+              navigator.clipboard.writeText(url).then(function () {
+                status.textContent = status.getAttribute("data-copied");
+              }, showLink);
+            }
+
+            btn.addEventListener("click", function () {
+              status.textContent = "";
+              if (!navigator.share) return copy();
+              navigator.share({ title: document.title, url: url }).catch(function (e) {
+                if (e.name !== "AbortError") copy();
+              });
+            });
           })();
           </script>
         </div>
@@ -199,6 +233,29 @@ const f = t.features;
         </svg>
         <h3>{f.export.title}</h3>
         <p>{f.export.text} <a href="/blogs/exporting-to-your-own-immich-server.html">{f.export.link}</a></p>
+      </div>
+    </section>
+
+    <section aria-labelledby="fit">
+      <div class="lp-section-head">
+        <h2 id="fit">{t.fit.title}</h2>
+      </div>
+      <div class="lp-features lp-features--fit">
+        <div class="lp-feature">
+          <i class="ph-bold ph-check" aria-hidden="true"></i>
+          <h3>{t.fit.good.title}</h3>
+          <p>{t.fit.good.text}</p>
+        </div>
+        <div class="lp-feature">
+          <i class="ph-bold ph-x" aria-hidden="true"></i>
+          <h3>{t.fit.notYet.title}</h3>
+          <p>{t.fit.notYet.text}</p>
+        </div>
+        <div class="lp-feature">
+          <i class="ph-bold ph-camera" aria-hidden="true"></i>
+          <h3>{t.fit.camera.title}</h3>
+          <p>{t.fit.camera.text} <a href="/docs/formats.html">{t.fit.camera.link}</a></p>
+        </div>
       </div>
     </section>
 

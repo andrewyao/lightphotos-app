@@ -104,12 +104,24 @@ export default {
 
   home: {
     title: "LightPhotos：免費、開源的 RAW 照片 Lightroom 替代方案",
-    desc: "快速篩選、評等、編輯和匯出 RAW 照片。免費、開源的 Lightroom 替代方案，支援 macOS、Windows、Linux 和瀏覽器（桌面版 Chrome 或 Edge）。不需訂閱、不需帳號，你的照片和編輯內容絕不會離開你的電腦。",
+    desc: "快速篩選、評等、編輯和匯出 RAW 照片。免費、開源的 Lightroom 替代方案，支援 macOS、Windows、Linux 和瀏覽器（桌面版 Chrome 或 Edge）。不需訂閱、不需帳號，你的照片和編輯內容都留在你的電腦上，除非你選擇把它們傳送到別處，例如你自己的 Immich 伺服器。",
     tagline: "快速篩選和編輯 RAW 照片。",
-    lede: "免費、開源的 Lightroom 替代方案，支援 macOS、Windows、Linux 和瀏覽器（桌面版 Chrome 或 Edge）。你的照片和編輯內容絕不會離開你的電腦。",
+    preview: {
+      title: "LightPhotos：快速篩選和編輯 RAW 照片",
+      desc: "免費、開源的 Lightroom 替代方案，支援 Mac、Windows、Linux 和 Chrome。不需匯入、不需帳號。",
+      imageAlt: "LightPhotos 的照片格狀檢視，帶有星級評等，並配有英文文字：「Pick your best shots, fast. Free and open source.」（快速挑出最好的照片。免費且開源。）",
+    },
+    lede: "開啟一個資料夾，馬上開始挑選最好的照片。不需匯入、不需帳號、不需訂閱。LightPhotos 是免費、開源的 Lightroom 替代方案，支援 macOS、Windows 和 Linux，也能在 Chrome 或 Edge 中執行。",
+    privacyLine: "你的照片會留在你的電腦上，除非你選擇把它們傳送到別處，例如你自己的 Immich 伺服器。",
     download: "下載",
     downloadFor: "下載 {os} 版",
     openInBrowser: "在瀏覽器中開啟",
+    samplesNote: "手邊沒有照片？選擇「用範例照片試試」。",
+    chromeHint: "想免安裝試用？請在 Chrome 或 Edge 中開啟本頁面。",
+    phoneNote: "LightPhotos 在電腦上執行。把連結傳給自己吧。",
+    shareLink: "分享連結",
+    linkCopied: "連結已複製。",
+    copyThisLink: "複製此連結：",
     github: "GitHub",
     demoOpen: "放大播放示範",
     demoDialog: "LightPhotos 示範",
@@ -145,8 +157,24 @@ export default {
       },
       export: {
         title: "匯出與 Immich",
-        text: "將完成的照片以 JPEG 匯出到另一個本機資料夾，或你自己的 Immich 伺服器（僅限桌面版）。",
+        text: "將完成的照片匯出為 JPEG、PNG、TIFF 或 WebP，存到本機資料夾。桌面版還可以匯出 AVIF，並上傳到你自己的 Immich 伺服器。",
         link: "運作方式",
+      },
+    },
+    fit: {
+      title: "它適合你嗎？",
+      good: {
+        title: "適合",
+        text: "你拍攝量大，想快速挑出最好的照片，並做一些簡單的編輯。",
+      },
+      notYet: {
+        title: "暫不適合",
+        text: "你需要鏡頭描述檔、透視校正或關鍵字。",
+      },
+      camera: {
+        title: "先確認你的相機",
+        text: "Nikon High Efficiency 檔案可能無法開啟。Fujifilm X-Trans 檔案在瀏覽器版中可能顯得不夠清晰。",
+        link: "支援的格式",
       },
     },
     actionsAria: "繼續探索",
@@ -162,7 +190,7 @@ export default {
 
   downloads: {
     title: "下載 LightPhotos",
-    desc: "下載適用於 macOS、Windows 和 Linux 的 LightPhotos 桌面版。提供 Apple Silicon、x86-64 和 ARM64 原生版本——免費、可離線使用，小於 12 MB。",
+    desc: "下載適用於 macOS、Windows 和 Linux 的 LightPhotos 桌面版。提供 Apple Silicon、x86-64 和 ARM64 原生版本——免費、可離線使用，約 10 到 20 MB。",
     // The heading is drawn in two weights; the split can fall anywhere in the word.
     headingLead: "下",
     headingLight: "載",
@@ -179,14 +207,14 @@ export default {
       "windows-x86_64": {
         label: "下載 Windows 版",
         steps: [
-          "將壓縮檔解壓縮到任何位置。裡面只有一個 lightphotos.exe，不需要安裝程式。",
+          "將壓縮檔解壓縮到任何位置。沒有安裝程式，lightphotos.exe 就是應用程式本身。",
           "第一次執行時，SmartScreen 會警告發行者無法辨識。",
-          "選擇「其他資訊」，再選擇「仍要執行」。之後就不會再出現。",
+          "選擇「其他資訊」，再選擇「仍要執行」。",
         ],
       },
       "linux-x86_64": {
         label: "下載 Linux x86 版",
-        note: "Ubuntu 24.04+, Debian 13, Fedora 40+",
+        note: "Ubuntu 26.04+, Fedora 44+",
         steps: ["解開 tarball，執行裡面的執行檔。不需要安裝，也不需要任何設定。"],
       },
       "linux-arm64": {
@@ -199,7 +227,7 @@ export default {
     anotherPlatform: "需要其他平台的版本嗎？",
     sharedTag: "這裡沒有適合的版本？",
     shared: [
-      '使用的是完全不同的系統？<a href="/app.html">網頁版</a>是同一個編輯器，任何支援 WebGPU 的瀏覽器都能使用',
+      '使用的是完全不同的系統？<a href="/app.html">網頁版</a>是同一個編輯器，在電腦上的 Chrome 或 Edge 中就能使用',
       '想看版本資訊或舊版本？所有版本都在 <a href="https://github.com/andrewyao/lightphotos/releases">GitHub 發行頁面</a>',
       '發現錯誤或有好點子？<a href="https://github.com/andrewyao/lightphotos/issues">到 GitHub 提出 issue</a>',
       "不論哪種方式，你的照片都留在磁碟上。你的編輯內容會存成 .lightphotos 子資料夾內的小檔案，所以把資料夾搬到別處時，它所有的編輯內容都會跟著走",
@@ -318,7 +346,7 @@ export default {
   pages: {
     privacy: {
       title: "隱私權 — LightPhotos",
-      desc: "LightPhotos 在這個網站上統計什麼、刻意不統計什麼，以及桌面版應用程式為什麼完全不發出任何網路請求。",
+      desc: "LightPhotos 在這個網站上統計什麼、刻意不統計什麼，以及桌面版應用程式會在什麼時候連線到網路。",
     },
     terms: {
       title: "使用條款 — LightPhotos",

@@ -103,12 +103,24 @@ export default {
 
   home: {
     title: "LightPhotos — RAW写真のための、無料のオープンソースLightroom代替",
-    desc: "RAW写真の選別、レーティング、編集、書き出しをすばやく。macOS、Windows、Linux、そしてブラウザ（デスクトップ版のChromeまたはEdge）で使える、無料のオープンソースのLightroom代替です。サブスクリプションもアカウントも不要。写真と編集内容がコンピュータの外に出ることはありません。",
+    desc: "RAW写真の選別、レーティング、編集、書き出しをすばやく。macOS、Windows、Linux、そしてブラウザ（デスクトップ版のChromeまたはEdge）で使える、無料のオープンソースのLightroom代替です。サブスクリプションもアカウントも不要。写真と編集内容は、ご自身のImmichサーバなどへ送ることを選ばない限り、コンピュータの中にとどまります。",
     tagline: "RAW写真の選別と編集を、すばやく。",
-    lede: "macOS、Windows、Linux、そしてブラウザ（デスクトップ版のChromeまたはEdge）で使える、無料のオープンソースのLightroom代替。写真と編集内容がコンピュータの外に出ることはありません。",
+    preview: {
+      title: "LightPhotos：RAW写真の選別と編集を、すばやく",
+      desc: "Mac、Windows、Linux、Chromeで使える、無料のオープンソースのLightroom代替。読み込みもアカウントも不要。",
+      imageAlt: "星のレーティングが付いたLightPhotosの写真グリッドと、英語の文「Pick your best shots, fast. Free and open source.」（ベストショットをすばやく選ぶ。無料でオープンソース。）",
+    },
+    lede: "フォルダを開いて、すぐにベストショットを選び始められます。読み込みもアカウントもサブスクリプションも不要。LightPhotosは、macOS、Windows、Linuxで使える無料のオープンソースのLightroom代替で、ChromeやEdgeでも動作します。",
+    privacyLine: "写真は、ご自身のImmichサーバなどへ送ることを選ばない限り、コンピュータの中にとどまります。",
     download: "ダウンロード",
     downloadFor: "{os}版をダウンロード",
     openInBrowser: "ブラウザで開く",
+    samplesNote: "手元に写真がありませんか？「サンプル写真で試す」を選んでください。",
+    chromeHint: "インストールせずに試したいですか？このページをChromeまたはEdgeで開いてください。",
+    phoneNote: "LightPhotosはコンピュータで動作します。自分宛てにリンクを送りましょう。",
+    shareLink: "リンクを共有",
+    linkCopied: "リンクをコピーしました。",
+    copyThisLink: "このリンクをコピーしてください：",
     github: "GitHub",
     demoOpen: "デモを大きく再生",
     demoDialog: "LightPhotosのデモ",
@@ -144,8 +156,24 @@ export default {
       },
       export: {
         title: "書き出しとImmich",
-        text: "仕上げた写真を、別のローカルフォルダまたは自分のImmichサーバに、JPEGとして書き出せます（デスクトップ版のみ）。",
+        text: "仕上げた写真を、JPEG、PNG、TIFF、WebPとしてローカルフォルダに書き出せます。デスクトップ版では、AVIFでの書き出しと、自分のImmichサーバへのアップロードもできます。",
         link: "しくみ",
+      },
+    },
+    fit: {
+      title: "あなたに合っていますか？",
+      good: {
+        title: "向いている方",
+        text: "たくさん撮影し、ベストな写真をすばやく選んで、簡単な編集をしたい方。",
+      },
+      notYet: {
+        title: "まだ向いていない方",
+        text: "レンズプロファイル、遠近補正、キーワードが必要な方。",
+      },
+      camera: {
+        title: "まずカメラを確認",
+        text: "NikonのHigh Efficiencyファイルは開けないことがあります。FujifilmのX-Transファイルは、ブラウザ版ではぼやけて見えることがあります。",
+        link: "対応フォーマット",
       },
     },
     actionsAria: "さらに見る",
@@ -161,7 +189,7 @@ export default {
 
   downloads: {
     title: "LightPhotosをダウンロード",
-    desc: "macOS、Windows、Linux向けのLightPhotosデスクトップアプリをダウンロード。Apple Silicon、x86-64、ARM64向けのネイティブビルドで、無料、オフライン対応、サイズは12 MB未満。",
+    desc: "macOS、Windows、Linux向けのLightPhotosデスクトップアプリをダウンロード。Apple Silicon、x86-64、ARM64向けのネイティブビルドで、無料、オフライン対応、サイズは約10〜20 MB。",
     // The heading is drawn in two weights; the split can fall anywhere in the word.
     headingLead: "ダウン",
     headingLight: "ロード",
@@ -178,14 +206,14 @@ export default {
       "windows-x86_64": {
         label: "Windows版をダウンロード",
         steps: [
-          "アーカイブを好きな場所に解凍します。中には lightphotos.exe が1つあるだけで、インストーラはありません。",
+          "アーカイブを好きな場所に解凍します。インストーラはありません。lightphotos.exe がアプリ本体です。",
           "初回起動時、SmartScreenが未確認の発行元について警告します。",
-          "「詳細情報」を選び、「実行」をクリックします。次回以降は表示されません。",
+          "「詳細情報」を選び、「実行」をクリックします。",
         ],
       },
       "linux-x86_64": {
         label: "Linux x86版をダウンロード",
-        note: "Ubuntu 24.04以降、Debian 13、Fedora 40以降",
+        note: "Ubuntu 26.04以降、Fedora 44以降",
         steps: ["tarballを展開し、中のバイナリを実行します。インストールも設定も不要です。"],
       },
       "linux-arm64": {
@@ -198,7 +226,7 @@ export default {
     anotherPlatform: "ほかのプラットフォームをお探しですか？",
     sharedTag: "合うものが見つかりませんか？",
     shared: [
-      'まったく別の環境ですか？<a href="/app.html">Webアプリ</a>は同じエディタで、WebGPUに対応したブラウザならどれでも使えます',
+      'まったく別の環境ですか？<a href="/app.html">Webアプリ</a>は同じエディタで、コンピュータのChromeまたはEdgeで使えます',
       'リリースノートや過去のバージョンが必要ですか？すべてのビルドが<a href="https://github.com/andrewyao/lightphotos/releases">GitHubのリリースページ</a>にあります',
       '不具合の報告やアイデアがありますか？<a href="https://github.com/andrewyao/lightphotos/issues">GitHubでissueを作成</a>してください',
       "どの場合でも、写真はディスク上に残ります。編集内容は .lightphotos サブフォルダ内の小さなファイルに保存されるので、フォルダをほかの場所に移動すれば、そのフォルダの編集内容もすべて一緒に移動します",
@@ -317,7 +345,7 @@ export default {
   pages: {
     privacy: {
       title: "プライバシー — LightPhotos",
-      desc: "LightPhotosがこのウェブサイトで集計していること、意図的に集計していないこと、そしてデスクトップアプリがネットワークへのリクエストをいっさい行わない理由について。",
+      desc: "LightPhotosがこのウェブサイトで集計していること、意図的に集計していないこと、そしてデスクトップアプリがネットワークに接続する場面について。",
     },
     terms: {
       title: "利用規約 — LightPhotos",

@@ -59,9 +59,9 @@
         <td>是</td>
       </tr>
       <tr>
-        <td><strong>Nikon</strong> High Efficiency NEF (Z 8, Z 9)</td>
-        <td>否</td>
-        <td>否</td>
+        <td><strong>Nikon</strong> High Efficiency NEF (Z 8, Z6 III, Z f)</td>
+        <td>是，在 macOS 27 上</td>
+        <td>在 Linux 和浏览器中不支持。未在 Windows 上测试</td>
       </tr>
       <tr>
         <td><strong>Fujifilm</strong> GFX100S, X-A5</td>
@@ -69,9 +69,14 @@
         <td>是</td>
       </tr>
       <tr>
-        <td><strong>Fujifilm</strong> X-Trans: X-T4, X-T5, X-H2S, X100VI</td>
+        <td><strong>Fujifilm</strong> X-Trans: X-T5</td>
         <td>是</td>
-        <td>仅可浏览，使用相机内嵌的预览</td>
+        <td>在 Linux 上支持。在浏览器中可以打开，但可能显得不够清晰。未在 Windows 上测试</td>
+      </tr>
+      <tr>
+        <td><strong>Fujifilm</strong> X-Trans: X-T4, X-H2S, X100VI</td>
+        <td>是</td>
+        <td>未用当前版本测试</td>
       </tr>
       <tr>
         <td><strong>Panasonic</strong> S5II, GH6</td>
@@ -81,7 +86,7 @@
       <tr>
         <td><strong>OM System</strong> OM-5 II</td>
         <td>是</td>
-        <td>否</td>
+        <td>在 Linux 和浏览器中支持。未在 Windows 上测试</td>
       </tr>
       <tr>
         <td><strong>Pentax</strong> K-r（PEF 和 DNG）</td>
@@ -101,14 +106,15 @@
       <tr>
         <td><strong>Samsung</strong> Galaxy S23 Ultra DNG</td>
         <td>是</td>
-        <td>否</td>
+        <td>在 Linux 和浏览器中支持，但一个 5000 万像素的测试文件显示偏暗约两档。未在 Windows 上测试</td>
       </tr>
     </tbody>
   </table>
 </div>
 
 <p>
-  Nikon 的 High Efficiency 压缩是所有平台上共同的缺口；目前请拍摄无损压缩的 NEF。
+  Nikon 的 High Efficiency 文件在 Linux 和浏览器中无法打开；如果你使用这些版本，请拍摄无损压缩的 NEF。
+  在 Mac 上，只在 macOS 27 上测试过。
   这些品牌中未测试的相机通常也能用，但在你这份 macOS 或当前 rawler 版本发布之后才推出的相机，
   可能无法使用。
 </p>
@@ -152,7 +158,7 @@
 </div>
 
 <p>
-  你的照片本身绝不会被移动、重命名或修改，对 LightPhotos 来说，原始文件是只读的。
-  这就是为什么<a href="/docs/export.html">导出</a>会生成新文件，而不是覆盖旧文件，
-  也是为什么把文件夹搬到别处，每一项编辑都会跟着它走。
+  编辑绝不会移动、重命名或修改你的照片。只有<strong>删除</strong>会移除照片：桌面版把它移到废纸篓，
+  浏览器版则永久删除。由于编辑内容与照片分开保存，<a href="/docs/export.html">导出</a>会生成新文件，而不是覆盖旧文件；
+  把文件夹搬到别处，每一项编辑也都会跟着它走。
 </p>

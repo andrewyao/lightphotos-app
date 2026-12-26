@@ -62,9 +62,9 @@
         <td>예</td>
       </tr>
       <tr>
-        <td><strong>Nikon</strong> High Efficiency NEF (Z 8, Z 9)</td>
-        <td>아니요</td>
-        <td>아니요</td>
+        <td><strong>Nikon</strong> High Efficiency NEF (Z 8, Z6 III, Z f)</td>
+        <td>예, macOS 27에서</td>
+        <td>Linux와 브라우저에서는 아니요. Windows는 테스트하지 않음</td>
       </tr>
       <tr>
         <td><strong>Fujifilm</strong> GFX100S, X-A5</td>
@@ -72,9 +72,14 @@
         <td>예</td>
       </tr>
       <tr>
-        <td><strong>Fujifilm</strong> X-Trans: X-T4, X-T5, X-H2S, X100VI</td>
+        <td><strong>Fujifilm</strong> X-Trans: X-T5</td>
         <td>예</td>
-        <td>카메라에 내장된 미리보기로 둘러보기만 가능</td>
+        <td>Linux에서는 예. 브라우저에서는 열리지만 흐릿하게 보일 수 있음. Windows는 테스트하지 않음</td>
+      </tr>
+      <tr>
+        <td><strong>Fujifilm</strong> X-Trans: X-T4, X-H2S, X100VI</td>
+        <td>예</td>
+        <td>현재 버전으로는 테스트하지 않음</td>
       </tr>
       <tr>
         <td><strong>Panasonic</strong> S5II, GH6</td>
@@ -84,7 +89,7 @@
       <tr>
         <td><strong>OM System</strong> OM-5 II</td>
         <td>예</td>
-        <td>아니요</td>
+        <td>Linux와 브라우저에서는 예. Windows는 테스트하지 않음</td>
       </tr>
       <tr>
         <td><strong>Pentax</strong> K-r (PEF와 DNG)</td>
@@ -104,15 +109,15 @@
       <tr>
         <td><strong>Samsung</strong> Galaxy S23 Ultra DNG</td>
         <td>예</td>
-        <td>아니요</td>
+        <td>Linux와 브라우저에서는 예. 다만 50MP 테스트 파일은 약 2스톱 어둡게 보였음. Windows는 테스트하지 않음</td>
       </tr>
     </tbody>
   </table>
 </div>
 
 <p>
-  Nikon의 High Efficiency 압축은 모든 플랫폼에서 지원되지 않아요. 지금은
-  무손실 압축 NEF로 촬영하세요. 이들 브랜드의 테스트하지 않은 카메라도 대체로
+  Nikon의 High Efficiency 파일은 Linux와 브라우저에서 열리지 않아요. 여기에서
+  쓰려면 무손실 압축 NEF로 촬영하세요. Mac에서는 macOS 27에서만 테스트했어요. 이들 브랜드의 테스트하지 않은 카메라도 대체로
   동작하지만, 쓰고 있는 macOS나 현재 rawler 릴리스보다 나중에 출시된
   카메라는 열리지 않을 수 있어요.
 </p>
@@ -158,8 +163,9 @@
 </div>
 
 <p>
-  사진 자체는 절대 이동하거나, 이름을 바꾸거나, 수정하지 않아요. 원본은
-  LightPhotos에게 읽기 전용이에요. 그래서
+  편집은 사진을 옮기거나, 이름을 바꾸거나, 수정하지 않아요.
+  <strong>삭제</strong>만 사진을 제거해요. 데스크톱 앱은 휴지통으로 옮기고,
+  브라우저 버전은 영구 삭제해요. 편집 내용은 사진과 따로 저장되기 때문에
   <a href="/docs/export.html">내보내기</a>는 기존 파일을 덮어쓰지 않고 새
   파일을 만들고, 폴더를 다른 곳으로 옮겨도 모든 편집 내용이 함께 따라가요.
 </p>

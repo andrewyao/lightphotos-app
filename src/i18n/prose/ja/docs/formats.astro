@@ -60,9 +60,9 @@
         <td>対応</td>
       </tr>
       <tr>
-        <td><strong>Nikon</strong> High Efficiency NEF (Z 8, Z 9)</td>
-        <td>非対応</td>
-        <td>非対応</td>
+        <td><strong>Nikon</strong> High Efficiency NEF (Z 8, Z6 III, Z f)</td>
+        <td>対応（macOS 27）</td>
+        <td>Linuxとブラウザでは非対応。Windowsでは未検証</td>
       </tr>
       <tr>
         <td><strong>Fujifilm</strong> GFX100S, X-A5</td>
@@ -70,9 +70,14 @@
         <td>対応</td>
       </tr>
       <tr>
-        <td><strong>Fujifilm</strong> X-Trans: X-T4, X-T5, X-H2S, X100VI</td>
+        <td><strong>Fujifilm</strong> X-Trans: X-T5</td>
         <td>対応</td>
-        <td>閲覧のみ（カメラに埋め込まれたプレビューを表示）</td>
+        <td>Linuxでは対応。ブラウザでは開けますが、ぼやけて見えることがあります。Windowsでは未検証</td>
+      </tr>
+      <tr>
+        <td><strong>Fujifilm</strong> X-Trans: X-T4, X-H2S, X100VI</td>
+        <td>対応</td>
+        <td>現在のバージョンでは未検証</td>
       </tr>
       <tr>
         <td><strong>Panasonic</strong> S5II, GH6</td>
@@ -82,7 +87,7 @@
       <tr>
         <td><strong>OM System</strong> OM-5 II</td>
         <td>対応</td>
-        <td>非対応</td>
+        <td>Linuxとブラウザで対応。Windowsでは未検証</td>
       </tr>
       <tr>
         <td><strong>Pentax</strong> K-r（PEFとDNG）</td>
@@ -102,15 +107,15 @@
       <tr>
         <td><strong>Samsung</strong> Galaxy S23 Ultra DNG</td>
         <td>対応</td>
-        <td>非対応</td>
+        <td>Linuxとブラウザで対応。ただし、50MPのテストファイルは約2段暗く表示されました。Windowsでは未検証</td>
       </tr>
     </tbody>
   </table>
 </div>
 
 <p>
-  NikonのHigh Efficiency圧縮は、どのプラットフォームでも未対応です。当面は、
-  ロスレス圧縮のNEFで撮影してください。これらのブランドの未検証のカメラも、
+  NikonのHigh Efficiencyファイルは、Linuxとブラウザでは開けません。これらで使う場合は、
+  ロスレス圧縮のNEFで撮影してください。Macでは、macOS 27でのみ検証しました。これらのブランドの未検証のカメラも、
   たいていは動作しますが、お使いのmacOSや現在のrawlerのリリースより後に発売されたカメラは、
   開けない場合があります。
 </p>
@@ -155,8 +160,9 @@
 </div>
 
 <p>
-  写真そのものが移動、名前変更、変更されることはありません。LightPhotosにとって、
-  元のファイルは読み取り専用です。そのため、<a href="/docs/export.html">書き出し</a>では
+  編集によって写真そのものが移動、名前変更、変更されることはありません。写真がなくなるのは
+  <strong>削除</strong>したときだけで、デスクトップアプリではゴミ箱に入り、ブラウザ版では完全に削除されます。
+  編集内容は写真とは別に保存されるため、<a href="/docs/export.html">書き出し</a>では
   元のファイルを上書きせず、新しいファイルが作られます。また、フォルダをほかの場所へ移動しても、
   すべての編集内容が一緒に移動します。
 </p>

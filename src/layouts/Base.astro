@@ -7,6 +7,7 @@ import {
   localePath,
   localizeLinks,
   locales,
+  SITE,
   webAppHref,
   type Locale,
 } from "../i18n/locales";
@@ -24,6 +25,9 @@ import { fill, ui } from "../i18n/ui";
 // switcher, but every language's URL canonicalises to the English one and no
 // hreflang alternates are emitted.
 //
+// `preview` replaces the title and description on the card shown when a link to
+// the page is shared; without it the card repeats the page's own.
+//
 // Icons are Phosphor, self-hosted from public/phosphor/ — no external requests.
 // Body/display/mono text uses the platform's own font stacks (see lp.css).
 interface Props {
@@ -33,10 +37,12 @@ interface Props {
   lang?: Locale;
   path?: string;
   translated?: boolean;
+  preview?: { title: string; desc: string };
 }
-const { title, desc, active, lang = defaultLocale, path, translated = true } = Astro.props;
+const { title, desc, active, lang = defaultLocale, path, translated = true, preview = { title, desc } } = Astro.props;
 const t = ui(lang);
 const href = (p: string) => localePath(lang, p);
+const contentLang = translated ? lang : defaultLocale;
 
 // Prose in other languages is written with the English site's internal hrefs;
 // point them at the page's own language here. English pages render as before.
@@ -85,9 +91,21 @@ if (typeof WebAssembly !== 'object' || !navigator.gpu || typeof window.showDirec
 <title>{title}</title>
 <link rel="stylesheet" href={`/lp.css?v=${buildVersion}`}>
 <!-- Copied into public/ by the lightphotos repo's scripts/deploy-web.sh. -->
-{path && <link rel="canonical" href={canonicalUrl(translated ? lang : defaultLocale, path)} />}
+{path && <link rel="canonical" href={canonicalUrl(contentLang, path)} />}
 {path && translated && locales.map((l) => <link rel="alternate" hreflang={localeInfo[l].htmlLang} href={canonicalUrl(l, path)} />)}
 {path && translated && <link rel="alternate" hreflang="x-default" href={canonicalUrl(defaultLocale, path)} />}
+<meta property="og:site_name" content="LightPhotos" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content={preview.title} />
+<meta property="og:description" content={preview.desc} />
+{path && <meta property="og:url" content={canonicalUrl(contentLang, path)} />}
+<meta property="og:locale" content={localeInfo[contentLang].ogLocale} />
+{path && translated && locales.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={localeInfo[l].ogLocale} />)}
+<meta property="og:image" content={`${SITE}/link-preview.jpg`} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={ui(contentLang).home.preview.imageAlt} />
+<meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" type="image/png" href="/favicon.png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 </head>

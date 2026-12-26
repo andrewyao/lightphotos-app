@@ -61,9 +61,9 @@
         <td>是</td>
       </tr>
       <tr>
-        <td><strong>Nikon</strong> High Efficiency NEF（Z 8、Z 9）</td>
-        <td>否</td>
-        <td>否</td>
+        <td><strong>Nikon</strong> High Efficiency NEF（Z 8、Z6 III、Z f）</td>
+        <td>是，在 macOS 27 上</td>
+        <td>在 Linux 和瀏覽器中不支援。未在 Windows 上測試</td>
       </tr>
       <tr>
         <td><strong>Fujifilm</strong> GFX100S、X-A5</td>
@@ -71,9 +71,14 @@
         <td>是</td>
       </tr>
       <tr>
-        <td><strong>Fujifilm</strong> X-Trans：X-T4、X-T5、X-H2S、X100VI</td>
+        <td><strong>Fujifilm</strong> X-Trans：X-T5</td>
         <td>是</td>
-        <td>僅能瀏覽，使用相機內嵌的預覽圖</td>
+        <td>在 Linux 上支援。在瀏覽器中可以開啟，但可能顯得不夠清晰。未在 Windows 上測試</td>
+      </tr>
+      <tr>
+        <td><strong>Fujifilm</strong> X-Trans：X-T4、X-H2S、X100VI</td>
+        <td>是</td>
+        <td>未以目前版本測試</td>
       </tr>
       <tr>
         <td><strong>Panasonic</strong> S5II、GH6</td>
@@ -83,7 +88,7 @@
       <tr>
         <td><strong>OM System</strong> OM-5 II</td>
         <td>是</td>
-        <td>否</td>
+        <td>在 Linux 和瀏覽器中支援。未在 Windows 上測試</td>
       </tr>
       <tr>
         <td><strong>Pentax</strong> K-r（PEF 和 DNG）</td>
@@ -103,15 +108,15 @@
       <tr>
         <td><strong>Samsung</strong> Galaxy S23 Ultra DNG</td>
         <td>是</td>
-        <td>否</td>
+        <td>在 Linux 和瀏覽器中支援，但一個 5000 萬像素的測試檔案顯示偏暗約兩級。未在 Windows 上測試</td>
       </tr>
     </tbody>
   </table>
 </div>
 
 <p>
-  Nikon 的 High Efficiency 壓縮是所有平台共同的缺口；目前請改拍
-  無損壓縮的 NEF。這些品牌中未經測試的相機通常
+  Nikon 的 High Efficiency 檔案在 Linux 和瀏覽器中無法開啟；如果你使用這些版本，
+  請改拍無損壓縮的 NEF。在 Mac 上，只在 macOS 27 上測試過。這些品牌中未經測試的相機通常
   也能運作，但如果相機在你的 macOS 版本之後或
   目前的 rawler 版本之後才推出，可能就無法使用。
 </p>
@@ -158,9 +163,8 @@
 </div>
 
 <p>
-  你的照片本身絕不會被移動、重新命名或修改——
-  LightPhotos 對原始檔案只有唯讀存取權。這就是為什麼
+  編輯絕不會移動、重新命名或修改你的照片。只有<strong>刪除</strong>會移除照片：
+  桌面版會將它移到垃圾桶，瀏覽器版則永久刪除。由於編輯內容與照片分開儲存，
   <a href="/docs/export.html">匯出</a>會產生新檔案，而不是
-  覆寫舊檔案，也是為什麼把資料夾搬到別處時，每一項編輯
-  都會跟著它走。
+  覆寫舊檔案；把資料夾搬到別處時，每一項編輯也都會跟著它走。
 </p>

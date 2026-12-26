@@ -62,9 +62,9 @@
         <td>Ja</td>
       </tr>
       <tr>
-        <td><strong>Nikon</strong> High Efficiency NEF (Z 8, Z 9)</td>
-        <td>Nein</td>
-        <td>Nein</td>
+        <td><strong>Nikon</strong> High Efficiency NEF (Z 8, Z6 III, Z f)</td>
+        <td>Ja, unter macOS 27</td>
+        <td>Nein unter Linux und im Browser. Unter Windows nicht getestet.</td>
       </tr>
       <tr>
         <td><strong>Fujifilm</strong> GFX100S, X-A5</td>
@@ -72,9 +72,14 @@
         <td>Ja</td>
       </tr>
       <tr>
-        <td><strong>Fujifilm</strong> X-Trans: X-T4, X-T5, X-H2S, X100VI</td>
+        <td><strong>Fujifilm</strong> X-Trans: X-T5</td>
         <td>Ja</td>
-        <td>Nur Durchsehen, anhand der eingebetteten Vorschau der Kamera</td>
+        <td>Ja unter Linux. Öffnet sich im Browser, kann aber unscharf wirken. Unter Windows nicht getestet.</td>
+      </tr>
+      <tr>
+        <td><strong>Fujifilm</strong> X-Trans: X-T4, X-H2S, X100VI</td>
+        <td>Ja</td>
+        <td>Mit der aktuellen Version nicht getestet</td>
       </tr>
       <tr>
         <td><strong>Panasonic</strong> S5II, GH6</td>
@@ -84,7 +89,7 @@
       <tr>
         <td><strong>OM System</strong> OM-5 II</td>
         <td>Ja</td>
-        <td>Nein</td>
+        <td>Ja unter Linux und im Browser. Unter Windows nicht getestet.</td>
       </tr>
       <tr>
         <td><strong>Pentax</strong> K-r (PEF und DNG)</td>
@@ -104,15 +109,16 @@
       <tr>
         <td><strong>Samsung</strong> Galaxy S23 Ultra DNG</td>
         <td>Ja</td>
-        <td>Nein</td>
+        <td>Ja unter Linux und im Browser, aber eine 50-MP-Testdatei wirkte etwa zwei Blendenstufen zu dunkel. Unter Windows nicht getestet.</td>
       </tr>
     </tbody>
   </table>
 </div>
 
 <p>
-  Nikons High-Efficiency-Komprimierung ist auf jeder Plattform die Lücke; nehmen Sie vorerst
-  NEF mit verlustfreier Komprimierung auf. Ungetestete Kameras dieser Marken
+  Nikons High-Efficiency-Dateien lassen sich unter Linux und im Browser nicht öffnen;
+  nehmen Sie für diese Versionen NEF mit verlustfreier Komprimierung auf. Auf dem Mac wurden sie nur
+  unter macOS 27 getestet. Ungetestete Kameras dieser Marken
   funktionieren meist, aber eine Kamera, die nach Ihrer macOS-Version oder nach dem
   aktuellen rawler-Release erschienen ist, funktioniert möglicherweise nicht.
 </p>
@@ -159,9 +165,11 @@
 </div>
 
 <p>
-  Ihre Fotos selbst werden nie verschoben, umbenannt oder verändert – die
-  Originale sind für LightPhotos schreibgeschützt. Deshalb erzeugt der
+  Beim Bearbeiten werden Ihre Fotos nie verschoben, umbenannt oder verändert. Nur
+  <strong>Löschen</strong> entfernt ein Foto: Die Desktop-App legt es in den
+  Papierkorb, die Browser-Version löscht es endgültig. Da die Bearbeitungen
+  getrennt gespeichert werden, erzeugt der
   <a href="/docs/export.html">Export</a> neue Dateien, statt
-  die alten zu überschreiben, und deshalb behält ein Ordner, den Sie woandershin verschieben,
-  jede Bearbeitung.
+  die alten zu überschreiben, und ein Ordner, den Sie woandershin verschieben,
+  behält jede Bearbeitung.
 </p>

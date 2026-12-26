@@ -36,7 +36,7 @@ const { lang } = Astro.props as LanguageProps;
         <li><strong>Non-destructive RAW editing.</strong> Exposure, tone, tone curve, white balance, texture, clarity, dehaze, vibrance, a colour mixer, colour grading, sharpening, denoise, vignette, grain, spot removal and Auto Adjust, rendered on the GPU.</li>
         <li><strong>Plain folders.</strong> No import and no database. Edits live in a <code>.lightphotos</code> folder beside your photos, so they back up and sync with everything else.</li>
         <li><strong>Export.</strong> JPEG, PNG, 16-bit TIFF, WebP or AVIF at the size you choose, or straight to your own <a href="/blogs/exporting-to-your-own-immich-server.html">Immich server</a>.</li>
-        <li><strong>Private.</strong> The desktop app makes no network requests. See <a href="/privacy.html">Privacy</a>.</li>
+        <li><strong>Private.</strong> The desktop app sends no usage data. When it starts, it may ask GitHub whether there is a newer version; you can turn that off in Settings. Otherwise it connects only when you use a feature that needs a network. It sends photos only where you choose, such as your own Immich server, or the ComfyUI server you set up for Generative Fill. See <a href="/privacy.html">Privacy</a>.</li>
       </ul>
 
       <h2>How it compares with other Linux tools</h2>
@@ -88,7 +88,7 @@ const { lang } = Astro.props as LanguageProps;
             </tr>
             <tr>
               <th scope="row">Masks &amp; local edits</th>
-              <td class="lp-compare-pick">Gradients, sky masks, spot removal</td>
+              <td class="lp-compare-pick">Gradients, brushes, sky masks, spot removal</td>
               <td>Extensive</td>
               <td>Some</td>
             </tr>
@@ -104,10 +104,11 @@ const { lang } = Astro.props as LanguageProps;
 
       <h2>Requirements and limits</h2>
       <ul class="lp-article-list">
-        <li>Ubuntu 24.04+, Debian 13+, Fedora 40+, or similar, on x86-64 or ARM64.</li>
+        <li>On x86-64: Ubuntu 26.04+, Fedora 44+, or another system with glibc 2.43 or newer.</li>
+        <li>On ARM64: Ubuntu 24.04+, Debian 13+, Fedora 40+, or similar.</li>
         <li>Distributed as a <code>.tar.gz</code>. Unpack and run, nothing to install system-wide.</li>
         <li>RAW decoding on Linux uses the open-source rawler decoder. Tested Sony, Canon, lossless Nikon, Fujifilm GFX, Panasonic, Pentax and Leica files open fully, as do iPhone ProRAW and Pixel DNGs.</li>
-        <li>Fujifilm X-Trans files can be browsed and rated from their embedded preview but not yet edited. Nikon High Efficiency NEF, the OM System OM-5 II and Samsung Galaxy DNGs do not open. The full list is on <a href="/docs/formats.html">tested cameras</a>.</li>
+        <li>A Fujifilm X-T5 file opens and can be edited. It is the only X-Trans file tested, on the ARM64 build. OM System OM-5 II and Samsung Galaxy S23 Ultra files open and can be edited, but a 50 MP Galaxy test file looked about two stops too dark. Nikon High Efficiency NEF files do not open. The full list is on <a href="/docs/formats.html">tested cameras</a>.</li>
       </ul>
 
       <h2>Get it</h2>

@@ -2,6 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import { languagePaths, type LanguageProps } from "../../i18n/routes";
 import { ui } from "../../i18n/ui";
+import { downloadSize, type ReleaseFile } from "../../release";
 
 export const getStaticPaths = languagePaths;
 const { lang } = Astro.props as LanguageProps;
@@ -9,8 +10,7 @@ const t = ui(lang).downloads;
 
 // Build artifacts are the assets of the newest GitHub release. GitHub's
 // /releases/latest/download/<file> redirect always serves the newest one, so
-// the asset names must stay unversioned. Sizes are the release asset sizes in
-// MiB, refreshed by hand with each release.
+// the asset names must stay unversioned. Their sizes come from src/release.ts.
 const RELEASES = "https://github.com/andrewyao/lightphotos/releases/latest/download";
 //
 // `id` names a build in the download analytics. `os` is the join key between
@@ -25,37 +25,32 @@ const RELEASES = "https://github.com/andrewyao/lightphotos/releases/latest/downl
 // requirements note and the install steps are per-language: see
 // src/i18n/ui/<lang>.ts, keyed by `id`.
 
-const builds = [
+const builds: { id: string; os: string; file: ReleaseFile; code?: string }[] = [
   {
     id: "macos-arm64",
     os: "macos",
     file: "lightphotos-macos-arm64.dmg",
-    size: "6.3 MB",
   },
   {
     id: "macos-x86_64",
     os: "macos",
     file: "lightphotos-macos-x86_64.dmg",
-    size: "6.8 MB",
   },
   {
     id: "windows-x86_64",
     os: "windows-x86_64",
     file: "lightphotos-windows-x86_64.zip",
-    size: "9.1 MB",
   },
   {
     id: "linux-x86_64",
     os: "linux-x86_64",
     file: "lightphotos-linux-x86_64.tar.gz",
-    size: "11.3 MB",
     code: "tar xzf lightphotos-linux-x86_64.tar.gz && ./lightphotos",
   },
   {
     id: "linux-arm64",
     os: "linux-arm64",
     file: "lightphotos-linux-arm64.tar.gz",
-    size: "10.8 MB",
     code: "tar xzf lightphotos-linux-arm64.tar.gz && ./lightphotos",
   },
 ];
@@ -153,7 +148,7 @@ const osCss = [...new Set(builds.map((b) => b.os))]
         <article class="lp-split-card" data-os-id={b.id} data-os={b.os}>
           <div class="lp-dl-foot">
             <a class="lp-btn" href={`${RELEASES}/${b.file}`}>{text.label}</a>
-            <span class="lp-meta">{b.size}</span>
+            <span class="lp-meta">{downloadSize(b.file)}</span>
           </div>
           {"note" in text && <p class="lp-dl-req">{text.note}</p>}
           <ol class="lp-steps">

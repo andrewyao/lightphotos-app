@@ -103,12 +103,24 @@ export default {
 
   home: {
     title: "LightPhotos — eine kostenlose Open-Source-Alternative zu Lightroom für RAW-Fotos",
-    desc: "RAW-Fotos schnell aussortieren, bewerten, bearbeiten und exportieren. Eine kostenlose Open-Source-Alternative zu Lightroom für macOS, Windows, Linux und den Browser (Chrome oder Edge am Desktop). Kein Abo, kein Konto, und Ihre Fotos und Bearbeitungen verlassen nie Ihren Rechner.",
+    desc: "RAW-Fotos schnell aussortieren, bewerten, bearbeiten und exportieren. Eine kostenlose Open-Source-Alternative zu Lightroom für macOS, Windows, Linux und den Browser (Chrome oder Edge am Desktop). Kein Abo, kein Konto, und Ihre Fotos und Bearbeitungen bleiben auf Ihrem Rechner, sofern Sie sie nicht selbst irgendwohin senden, etwa an Ihren eigenen Immich-Server.",
     tagline: "RAW-Fotos schnell aussortieren und bearbeiten.",
-    lede: "Eine kostenlose Open-Source-Alternative zu Lightroom für macOS, Windows, Linux und den Browser (Chrome oder Edge am Desktop). Ihre Fotos und Bearbeitungen verlassen nie Ihren Rechner.",
+    preview: {
+      title: "LightPhotos: RAW-Fotos schnell aussortieren und bearbeiten",
+      desc: "Eine kostenlose Open-Source-Alternative zu Lightroom für Mac, Windows, Linux und Chrome. Kein Import, kein Konto.",
+      imageAlt: "Das Fotoraster von LightPhotos mit Sternebewertungen und dem englischen Text „Pick your best shots, fast. Free and open source.“ (Schnell die besten Aufnahmen auswählen. Kostenlos und Open Source.)",
+    },
+    lede: "Öffnen Sie einen Ordner und wählen Sie sofort Ihre besten Aufnahmen aus. Kein Import, kein Konto, kein Abo. LightPhotos ist eine kostenlose Open-Source-Alternative zu Lightroom für macOS, Windows und Linux und läuft auch in Chrome oder Edge.",
+    privacyLine: "Ihre Fotos bleiben auf Ihrem Rechner, sofern Sie sie nicht selbst irgendwohin senden, etwa an Ihren eigenen Immich-Server.",
     download: "Herunterladen",
     downloadFor: "Für {os} herunterladen",
     openInBrowser: "Im Browser öffnen",
+    samplesNote: "Keine Fotos zur Hand? Wählen Sie „Mit Beispielfotos ausprobieren“.",
+    chromeHint: "Ohne Installation ausprobieren? Öffnen Sie diese Seite in Chrome oder Edge.",
+    phoneNote: "LightPhotos läuft auf einem Computer. Schicken Sie sich den Link.",
+    shareLink: "Link teilen",
+    linkCopied: "Link kopiert.",
+    copyThisLink: "Diesen Link kopieren:",
     github: "GitHub",
     demoOpen: "Demo größer abspielen",
     demoDialog: "LightPhotos-Demo",
@@ -144,8 +156,24 @@ export default {
       },
       export: {
         title: "Export & Immich",
-        text: "Exportieren Sie fertige Fotos als JPEGs in einen anderen lokalen Ordner oder auf Ihren eigenen Immich-Server (nur Desktop).",
+        text: "Exportieren Sie fertige Fotos als JPEG, PNG, TIFF oder WebP in einen lokalen Ordner. Die Desktop-App kann außerdem AVIF schreiben und auf Ihren eigenen Immich-Server hochladen.",
         link: "So funktioniert es",
+      },
+    },
+    fit: {
+      title: "Passt es zu Ihnen?",
+      good: {
+        title: "Passt gut",
+        text: "Sie fotografieren viel, möchten schnell die besten Bilder auswählen und einfache Bearbeitungen vornehmen.",
+      },
+      notYet: {
+        title: "Noch nicht",
+        text: "Sie brauchen Objektivprofile, Perspektivkorrektur oder Stichwörter.",
+      },
+      camera: {
+        title: "Prüfen Sie zuerst Ihre Kamera",
+        text: "Nikon-High-Efficiency-Dateien lassen sich möglicherweise nicht öffnen. Fujifilm-X-Trans-Dateien können in der Browser-Version unscharf wirken.",
+        link: "Unterstützte Formate",
       },
     },
     actionsAria: "Weiter entdecken",
@@ -161,7 +189,7 @@ export default {
 
   downloads: {
     title: "LightPhotos herunterladen",
-    desc: "Laden Sie die LightPhotos-Desktop-App für macOS, Windows und Linux herunter. Native Builds für Apple Silicon, x86-64 und ARM64 – kostenlos, offline und unter 12 MB.",
+    desc: "Laden Sie die LightPhotos-Desktop-App für macOS, Windows und Linux herunter. Native Builds für Apple Silicon, x86-64 und ARM64 – kostenlos, offline nutzbar und etwa 10 bis 20 MB groß.",
     // The heading is drawn in two weights; the split can fall anywhere in the word.
     headingLead: "Down",
     headingLight: "loads",
@@ -178,14 +206,14 @@ export default {
       "windows-x86_64": {
         label: "Für Windows herunterladen",
         steps: [
-          "Entpacken Sie das Archiv an einen beliebigen Ort. Darin liegt eine einzelne lightphotos.exe, ganz ohne Installationsprogramm.",
+          "Entpacken Sie das Archiv an einen beliebigen Ort. Es gibt kein Installationsprogramm: lightphotos.exe ist die App.",
           "SmartScreen warnt beim ersten Start vor einem unbekannten Herausgeber.",
-          "Wählen Sie „Weitere Informationen“ und dann „Trotzdem ausführen“. Danach sehen Sie die Warnung nicht mehr.",
+          "Wählen Sie „Weitere Informationen“ und dann „Trotzdem ausführen“.",
         ],
       },
       "linux-x86_64": {
         label: "Für Linux x86 herunterladen",
-        note: "Ubuntu 24.04+, Debian 13, Fedora 40+",
+        note: "Ubuntu 26.04+, Fedora 44+",
         steps: ["Entpacken Sie das Tarball und starten Sie die Binärdatei darin. Nichts zu installieren, nichts zu konfigurieren."],
       },
       "linux-arm64": {
@@ -198,7 +226,7 @@ export default {
     anotherPlatform: "Sie suchen eine andere Plattform?",
     sharedTag: "Nichts passt?",
     shared: [
-      'Ganz etwas anderes im Einsatz? Die <a href="/app.html">Web-App</a> ist derselbe Editor, in jedem Browser mit WebGPU',
+      'Ganz etwas anderes im Einsatz? Die <a href="/app.html">Web-App</a> ist derselbe Editor, in Chrome oder Edge auf einem Computer',
       'Release Notes oder eine ältere Version gesucht? Jeder Build steht auf der <a href="https://github.com/andrewyao/lightphotos/releases">GitHub-Releases-Seite</a>',
       'Einen Fehler gefunden oder eine Idee? <a href="https://github.com/andrewyao/lightphotos/issues">Eröffnen Sie ein Issue auf GitHub</a>',
       "So oder so bleiben Ihre Fotos auf der Festplatte. Ihre Bearbeitungen werden in einer kleinen Datei in einem Unterordner namens .lightphotos gesichert; verschieben Sie einen Ordner also irgendwohin, wandern alle seine Bearbeitungen mit",
@@ -317,7 +345,7 @@ export default {
   pages: {
     privacy: {
       title: "Datenschutz — LightPhotos",
-      desc: "Was LightPhotos auf dieser Website zählt, was es bewusst nicht erfasst und warum die Desktop-App überhaupt keine Netzwerkanfragen stellt.",
+      desc: "Was LightPhotos auf dieser Website zählt, was es bewusst nicht erfasst und wann die Desktop-App eine Netzwerkverbindung herstellt.",
     },
     terms: {
       title: "Nutzungsbedingungen — LightPhotos",

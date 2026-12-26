@@ -22,8 +22,8 @@ import WebAppLink from "../../../../components/WebAppLink.astro";
       <span slot="fallback">L’app web n’est pas disponible dans votre
       navigateur actuel. Utilisez plutôt Chrome.</span>
     </WebAppLink>
-    Elle effectue son rendu sur le GPU, donc Chrome ou tout navigateur dont
-    WebGPU est activé peut l’exécuter.
+    Elle fonctionne dans Chrome ou Edge sur ordinateur. Dans Safari ou
+    Firefox, utilisez l’app de bureau.
   </li>
   <li>
     <strong>En app de bureau.</strong>
@@ -35,6 +35,7 @@ import WebAppLink from "../../../../components/WebAppLink.astro";
 
 <p>
   Dans les deux cas, c’est le même éditeur sur les mêmes fichiers. Les photos
-  sont lues directement depuis le disque et jamais envoyées, et les versions
-  de bureau sont légères.
+  sont lues directement depuis le disque et restent sur votre ordinateur, sauf
+  si vous choisissez de les envoyer quelque part, par exemple vers votre propre
+  serveur Immich, et les versions de bureau sont légères.
 </p>
