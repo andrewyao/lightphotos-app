@@ -9,16 +9,18 @@
 
   <h2>En bref</h2>
   <p>
-    Ce site n’utilise ni cookies, ni comptes, ni réseaux publicitaires, ni
-    service d’analyse tiers. Les événements sont envoyés à un point d’accès
-    propre au site, hébergé par Cloudflare, et stockés dans notre base de
-    données Cloudflare D1. Nous n’envoyons aucun événement à des réseaux
+    L’app de bureau ne contient aucun service d’analyse tiers. Ce site web, y
+    compris l’app web, en utilise un&nbsp;: Cloudflare Web Analytics. Il a aussi
+    son propre compteur, qui envoie des événements à un point d’accès propre au
+    site, hébergé par Cloudflare, et les stocke dans notre base de données
+    Cloudflare D1. Ce site n’utilise ni cookies, ni comptes, ni réseaux
+    publicitaires. Nous n’envoyons aucun événement à des réseaux
     publicitaires.
   </p>
 
   <h2>Ce que le site web enregistre</h2>
   <p>
-    Quand vous chargez une page ici, il enregistre le chemin de la page, le
+    Quand vous chargez une page ici, notre propre compteur enregistre le chemin de la page, le
     site d’où vous avez suivi un lien (le domaine seulement, jamais
     l’adresse complète), votre pays, et un numéro de visiteur
     pseudonyme quotidien décrit plus bas. Il enregistre aussi quelques
@@ -37,6 +39,24 @@
     pas un test de performance du décodage. La durée de session et le nombre
     de photos sont donnés par tranches larges. Les messages d’erreur ne sont
     jamais envoyés.
+  </p>
+
+  <h2>Cloudflare Web Analytics</h2>
+  <p>
+    Cloudflare héberge ce site et ajoute son propre script d’analyse aux pages,
+    y compris à l’app web. Quand vous ouvrez une page, le script envoie à
+    Cloudflare l’adresse de cette page, l’adresse de la page d’où vous venez si
+    votre navigateur la communique, les versions de votre navigateur et de votre
+    système d’exploitation, et des mesures comme la vitesse de chargement de la
+    page et la mémoire qu’elle a utilisée. Cloudflare nous montre ainsi les pages
+    vues, les visites, les pays et les temps de chargement. Le script n’envoie ni
+    vos photos ni leurs noms de fichier.
+  </p>
+  <p>
+    Cloudflare reçoit votre adresse IP à chaque requête, comme tout hébergeur
+    web. <a href="https://developers.cloudflare.com/speed/observatory/rum-beacon/">Selon Cloudflare</a>, ce service écarte l’adresse sans la
+    stocker, et le script ne stocke rien dans votre navigateur et n’utilise pas
+    de cookies.
   </p>
 
   <h2>Comment les visiteurs sont comptés sans cookies</h2>
@@ -81,7 +101,8 @@
   <h2>L’app de bureau n’envoie aucune donnée d’usage</h2>
   <p>
     Cette page concerne surtout le site web. L’app à télécharger est une autre
-    affaire&nbsp;: elle n’envoie ni données d’usage ni rapports de plantage.
+    affaire&nbsp;: elle ne contient aucun service d’analyse tiers et n’envoie ni
+    données d’usage ni rapports de plantage.
     Le code qui signale l’usage n’est compilé
     que dans la version pour navigateur. Dans la version de bureau, il
     n’existe pas&nbsp;: il n’est pas désactivé par un réglage auquel vous
@@ -158,11 +179,11 @@
 
   <h2>Refuser le suivi</h2>
   <p>
-    Si votre navigateur envoie Do Not Track ou Global Privacy Control, ce
-    site n’enregistre rien du tout, pas même une consultation de page. Pas de
-    bannière, pas de préférence à régler ici. Tout bloqueur de contenu qui
-    empêche la requête fonctionne aussi, et rien ne se casse sur le site
-    quand il le fait.
+    Si votre navigateur envoie Do Not Track ou Global Privacy Control, notre
+    propre compteur n’enregistre rien du tout, pas même une consultation de
+    page. Le script de Cloudflare ne vérifie pas ces signaux et envoie quand même
+    ses données. Un bloqueur de contenu peut arrêter les deux, et rien ne se
+    casse sur le site quand il le fait.
   </p>
 
   <h2>Questions</h2>

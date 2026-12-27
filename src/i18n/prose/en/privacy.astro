@@ -9,14 +9,17 @@
 
   <h2>The short version</h2>
   <p>
-    There are no cookies on this site, no accounts, no advertising networks
-    and no third-party analytics service. Events go to a first-party endpoint hosted by Cloudflare and are stored
-    in our Cloudflare D1 database. We do not send events to advertising networks.
+    The desktop app has no third-party analytics. This website, including the
+    web app, uses one third-party service: Cloudflare Web Analytics. It also
+    has a counter of our own, which sends events to a first-party endpoint
+    hosted by Cloudflare and stores them in our Cloudflare D1 database. There
+    are no cookies on this site, no accounts and no advertising networks. We
+    do not send events to advertising networks.
   </p>
 
   <h2>What the website records</h2>
   <p>
-    When you load a page here, it records the page&rsquo;s path, the site
+    When you load a page here, our own counter records the page&rsquo;s path, the site
     you followed a link from &mdash; the domain only, never the full
     address &mdash; your country, and a daily pseudonymous visitor number described
     below. It also records a few named events: that a download button was
@@ -31,6 +34,23 @@
     help identify reliability problems. First-photo time includes time
     spent choosing a folder; it is not a decode benchmark. Session length
     and photo counts use coarse bands. Error messages are never sent.
+  </p>
+
+  <h2>Cloudflare Web Analytics</h2>
+  <p>
+    Cloudflare hosts this website and adds its own analytics script to the
+    pages, including the web app. When you open a page, the script sends
+    Cloudflare the address of that page, the address of the page you came from
+    if your browser shares it, your browser and operating system versions, and
+    measurements such as how fast the page loaded and how much memory it used.
+    From this, Cloudflare shows us page views, visits, countries and loading
+    times. The script does not send your photos or their file names.
+  </p>
+  <p>
+    Cloudflare receives your IP address with each request, as any web host
+    does. <a href="https://developers.cloudflare.com/speed/observatory/rum-beacon/">Cloudflare says</a> that this service discards the address
+    and does not store it, and that the script stores nothing in your browser
+    and uses no cookies.
   </p>
 
   <h2>How visitors are counted without cookies</h2>
@@ -73,7 +93,8 @@
   <h2>The desktop app sends no usage data</h2>
   <p>
     Most of this page is about the website. The downloadable app is a
-    different matter: it sends no usage data and no crash reports. The code
+    different matter: it has no third-party analytics, and it sends no usage
+    data and no crash reports. The code
     that reports usage is compiled only into the browser build. For the
     desktop build it does not exist &mdash; not disabled by a setting you
     have to trust, but absent from the binary.
@@ -146,10 +167,10 @@
 
   <h2>Opting out</h2>
   <p>
-    If your browser sends Do Not Track or Global Privacy Control, this site
-    records nothing at all &mdash; not even a page view. No banner, no
-    preference to set here. Any content blocker that stops the request will
-    also work, and nothing on the site breaks when it does.
+    If your browser sends Do Not Track or Global Privacy Control, our own
+    counter records nothing at all &mdash; not even a page view. Cloudflare&rsquo;s
+    script does not check these signals and still sends its data. A content
+    blocker can stop both, and nothing on the site breaks when it does.
   </p>
 
   <h2>Questions</h2>

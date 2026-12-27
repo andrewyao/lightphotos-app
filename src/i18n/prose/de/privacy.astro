@@ -9,14 +9,16 @@
 
   <h2>Die Kurzfassung</h2>
   <p>
-    Auf dieser Website gibt es keine Cookies, keine Konten, keine Werbenetzwerke
-    und keinen Analysedienst von Drittanbietern. Ereignisse gehen an einen eigenen, von Cloudflare gehosteten Endpunkt und werden
-    in unserer Cloudflare-D1-Datenbank gespeichert. Wir senden keine Ereignisse an Werbenetzwerke.
+    Die Desktop-App enthält keine Analysedienste von Drittanbietern. Diese Website nutzt,
+    einschließlich der Web-App, einen solchen Dienst: Cloudflare Web Analytics. Dazu kommt unser eigener
+    Zähler. Er sendet Ereignisse an einen eigenen, von Cloudflare gehosteten Endpunkt und speichert sie
+    in unserer Cloudflare-D1-Datenbank. Auf dieser Website gibt es keine Cookies, keine Konten und keine
+    Werbenetzwerke. Wir senden keine Ereignisse an Werbenetzwerke.
   </p>
 
   <h2>Was die Website erfasst</h2>
   <p>
-    Wenn Sie hier eine Seite laden, werden der Pfad der Seite, die
+    Wenn Sie hier eine Seite laden, werden von unserem eigenen Zähler der Pfad der Seite, die
     Website, von der Sie einem Link gefolgt sind – nur die Domain, nie die vollständige
     Adresse –, Ihr Land und eine tägliche pseudonyme Besuchernummer erfasst, die weiter unten beschrieben
     wird. Außerdem werden einige benannte Ereignisse erfasst: dass ein Download-Button
@@ -30,6 +32,22 @@
     helfen, Zuverlässigkeitsprobleme zu erkennen. Die Zeit bis zum ersten Foto schließt die Zeit
     für die Wahl eines Ordners ein; sie ist kein Dekodier-Benchmark. Sitzungsdauer
     und Fotoanzahl werden nur in groben Bereichen erfasst. Fehlermeldungen werden nie gesendet.
+  </p>
+
+  <h2>Cloudflare Web Analytics</h2>
+  <p>
+    Cloudflare hostet diese Website und fügt den Seiten, auch der Web-App, ein eigenes
+    Analyse-Skript hinzu. Wenn Sie eine Seite öffnen, sendet das Skript an Cloudflare
+    die Adresse dieser Seite, die Adresse der Seite, von der Sie kommen, sofern Ihr Browser sie
+    mitteilt, die Versionen Ihres Browsers und Betriebssystems sowie Messwerte, zum Beispiel wie
+    schnell die Seite geladen wurde und wie viel Speicher sie belegt hat. Daraus zeigt uns Cloudflare
+    Seitenaufrufe, Besuche, Länder und Ladezeiten. Ihre Fotos und deren Dateinamen sendet
+    das Skript nicht.
+  </p>
+  <p>
+    Cloudflare erhält bei jeder Anfrage Ihre IP-Adresse, wie jeder Webhoster.
+    <a href="https://developers.cloudflare.com/speed/observatory/rum-beacon/">Laut Cloudflare</a> verwirft dieser Dienst die Adresse und speichert sie nicht;
+    außerdem speichert das Skript nichts in Ihrem Browser und verwendet keine Cookies.
   </p>
 
   <h2>Wie Besucher ohne Cookies gezählt werden</h2>
@@ -72,7 +90,7 @@
   <h2>Die Desktop-App sendet keine Nutzungsdaten</h2>
   <p>
     Diese Seite handelt größtenteils von der Website. Die herunterladbare App ist eine andere
-    Sache: Sie sendet keine Nutzungsdaten und keine Absturzberichte. Der Code, der die Nutzung meldet, wird nur in den
+    Sache: Sie enthält keine Analysedienste von Drittanbietern und sendet keine Nutzungsdaten und keine Absturzberichte. Der Code, der die Nutzung meldet, wird nur in den
     Browser-Build einkompiliert. Im Desktop-Build gibt es ihn nicht – nicht
     durch eine Einstellung abgeschaltet, der Sie vertrauen müssten, sondern schlicht nicht in der Binärdatei vorhanden.
   </p>
@@ -142,10 +160,10 @@
 
   <h2>Widerspruch</h2>
   <p>
-    Wenn Ihr Browser „Do Not Track“ oder „Global Privacy Control“ sendet, erfasst diese Website
-    überhaupt nichts – nicht einmal einen Seitenaufruf. Kein Banner, keine
-    Einstellung, die Sie hier vornehmen müssten. Jeder Inhaltsblocker, der die Anfrage unterbindet,
-    funktioniert ebenfalls, und nichts auf der Website geht dadurch kaputt.
+    Wenn Ihr Browser „Do Not Track“ oder „Global Privacy Control“ sendet, erfasst unser eigener Zähler
+    überhaupt nichts – nicht einmal einen Seitenaufruf. Das Skript von Cloudflare prüft diese
+    Signale nicht und sendet seine Daten trotzdem. Ein Inhaltsblocker kann beides
+    unterbinden, und nichts auf der Website geht dadurch kaputt.
   </p>
 
   <h2>Fragen</h2>
