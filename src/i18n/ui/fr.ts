@@ -213,8 +213,7 @@ export default {
       },
       "linux-x86_64": {
         label: "Télécharger pour Linux x86",
-        note: "Ubuntu 26.04+, Fedora 44+",
-        olderSystems: 'Système plus ancien, comme Ubuntu 24.04 ou Debian 13 ? Essayez l’<a href="/app.html">app web</a> dans Chrome ou Edge. Elle a besoin de WebGPU, qui ne fonctionne pas avec toutes les cartes graphiques sous Linux.',
+        note: "Nécessite glibc 2.35 ou une version plus récente. Testé sous Ubuntu 24.04, Debian 13 et Fedora 40.",
         steps: ["Extrayez l’archive tar et lancez le binaire qu’elle contient. Rien à installer, rien à configurer."],
       },
       "linux-arm64": {

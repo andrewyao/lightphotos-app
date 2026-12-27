@@ -217,7 +217,7 @@ const { lang } = Astro.props as LanguageProps;
       </p>
       <ul class="lp-article-list">
         <li>It rejects file layouts that the decoder has not implemented yet, where it would hit a <code>todo!()</code>.</li>
-        <li>It rejects files from Fujifilm X-Trans sensors, which hit an <code>unreachable!()</code> in the decoder.</li>
+        <li>It sends files from Fujifilm X-Trans sensors down their own path, because they would hit an <code>unreachable!()</code> in the fast path for other sensors.</li>
         <li>It checks width times height for overflow, which a big RAW file can cause in the 32-bit build but never on a 64-bit Mac.</li>
       </ul>
       <p>

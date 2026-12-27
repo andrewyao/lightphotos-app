@@ -212,8 +212,7 @@ export default {
       },
       "linux-x86_64": {
         label: "Linux x86용 다운로드",
-        note: "Ubuntu 26.04+, Fedora 44+",
-        olderSystems: 'Ubuntu 24.04나 Debian 13처럼 더 오래된 시스템인가요? Chrome이나 Edge에서 <a href="/app.html">웹 앱</a>을 써 보세요. WebGPU가 필요한데, Linux에서는 그래픽 카드에 따라 작동하지 않을 수 있어요.',
+        note: "glibc 2.35 이상이 필요해요. Ubuntu 24.04, Debian 13, Fedora 40에서 테스트했어요.",
         steps: ["tarball의 압축을 풀고 안에 있는 실행 파일을 실행하세요. 설치할 것도, 설정할 것도 없어요."],
       },
       "linux-arm64": {
