@@ -7,7 +7,7 @@ const { lang } = Astro.props as LanguageProps;
 ---
 <Base
   title="My plan, and what is not in it — LightPhotos Blog"
-  desc="Where I want LightPhotos to go. Your photos stay on your drive. Any AI runs on your own computer, or on a ComfyUI server that you choose. Only the basic features must work on every platform."
+  desc="Where I want LightPhotos to go. Your photos stay on your drive. The app's own AI features run on your own computer, or on a ComfyUI server that you choose. Only the basic features must work on every platform."
   active="blogs"
   lang={lang}
   path="/blogs/my-plan.html"
@@ -19,8 +19,9 @@ const { lang } = Astro.props as LanguageProps;
         <p class="lp-article-meta"><a href="/blogs.html">Blogs</a> &middot; <time datetime="2026-09-20">September 20, 2026</time></p>
         <h1>My plan, and what is not in it</h1>
         <p class="lp-article-dek">
-          Where I want LightPhotos to go. Your photos stay on your drive. Any
-          AI runs on your own computer, or on a ComfyUI server that you choose.
+          Where I want LightPhotos to go. Your photos stay on your drive. The
+          app's own AI features run on your own computer, or on a ComfyUI server
+          that you choose.
           Only the basic features must work on every platform.
         </p>
         <p class="lp-article-byline">Andrew Yao &middot; 5 min read</p>
@@ -30,8 +31,8 @@ const { lang } = Astro.props as LanguageProps;
         <p class="lp-tldr-label">TL;DR</p>
         <p>
           This is where I want LightPhotos to go in the next year. Your photos
-          stay as files on your drive, and any AI runs on your own computer, or
-          on a ComfyUI server that you choose.
+          stay as files on your drive, and the app's own AI features run on your
+          own computer, or on a ComfyUI server that you choose.
           Only the basic features must work on every platform. Every feature
           will work from the keyboard, with shortcuts that you can change. The
           full app will be open source. The plan has no dates. Its main job is
@@ -44,7 +45,8 @@ const { lang } = Astro.props as LanguageProps;
         September. The desktop app can now export to your own Immich server,
         and fill in part of a photo through ComfyUI. The source code of the
         full app is public. Google Drive and shortcuts that you can change are
-        not built yet.
+        not built yet. You can also connect an AI agent of your own. The agent
+        can see your photos, and some agents send them to another company.
       </p>
 
       <figure class="lp-figure lp-try" id="plan-demo">
@@ -322,7 +324,7 @@ const { lang } = Astro.props as LanguageProps;
         [0, false, "No", "Your photos stay as files on your drive. I will not keep a library for you."],
         [0, true, "Maybe", "Only if the next photo opens fast enough. I do not know yet if it will."],
         [1, false, "No", "Cloud AI sends your photo to servers that a different company controls. I will never do that."],
-        [1, true, "Maybe", "ComfyUI runs AI models on your own computer. It is an idea to try, not a promise."],
+        [1, true, "Maybe", "ComfyUI runs AI models on your own computer, or on a server that you choose. It is an idea to try, not a promise."],
         [2, true, "Yes", "On the Mac only. Not every feature must run on all four platforms."],
         [3, true, "Yes", "Immich is planned. Export works the same for home and internet servers."],
         [4, false, "No", "Every feature must be reachable from the keyboard."],
