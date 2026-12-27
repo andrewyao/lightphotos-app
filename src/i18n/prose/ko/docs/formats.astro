@@ -23,14 +23,14 @@
   macOS에서는 Apple의 ImageIO 프레임워크로 디코딩해요. Windows, Linux, 브라우저
   빌드에는 이를 디코딩할 방법이 없어요. 이들을 만들 때 쓸 수 있는 순수 Rust
   HEIC 디코더가 없기 때문이에요. 그래서 그쪽에서는 HEIC 파일이 그리드에는
-  나타나도 열리지는 않아요. JPEG로 촬영하거나 변환하면 모든 플랫폼에서 폴더를
+  나타나도 열리지는 않아요. GIF와 BMP 파일도 마찬가지예요. JPEG로 촬영하거나 변환하면 모든 플랫폼에서 폴더를
   읽을 수 있어요.
 </p>
 <h2>테스트한 카메라</h2>
 <p>
   RAW 지원은 브랜드뿐 아니라 카메라 모델에 달려 있어요. macOS 빌드는
   Apple의 ImageIO로 RAW를 디코딩하므로
-  <a href="https://support.apple.com/en-us/122870">Apple의 카메라 목록</a>에
+  <a href="https://support.apple.com/en-us/127493">Apple의 macOS 27용 카메라 목록</a>에
   있는 것은 무엇이든 열어요. Windows, Linux, 브라우저 빌드는 대신 오픈 소스
   <a href="https://github.com/dnglab/dnglab">rawler</a> 디코더를 써요.
   다음은 두 쪽 모두에서 테스트한 파일이에요.
@@ -63,7 +63,7 @@
       </tr>
       <tr>
         <td><strong>Nikon</strong> High Efficiency NEF (Z 8, Z6 III, Z f)</td>
-        <td>예, macOS 27에서</td>
+        <td>예, macOS 27에서 테스트함</td>
         <td>Linux와 브라우저에서는 아니요. Windows는 테스트하지 않음</td>
       </tr>
       <tr>
@@ -74,12 +74,12 @@
       <tr>
         <td><strong>Fujifilm</strong> X-Trans: X-T5</td>
         <td>예</td>
-        <td>Linux에서는 예. 브라우저에서는 열리지만 흐릿하게 보일 수 있음. Windows는 테스트하지 않음</td>
+        <td>Linux에서는 예(ARM64에서만 테스트). 브라우저에서는 열리지만 흐릿하게 보일 수 있음. Windows는 테스트하지 않음</td>
       </tr>
       <tr>
         <td><strong>Fujifilm</strong> X-Trans: X-T4, X-H2S, X100VI</td>
         <td>예</td>
-        <td>현재 버전으로는 테스트하지 않음</td>
+        <td>브라우저에서는 열리지만 흐릿하게 보일 수 있음. Windows와 Linux는 테스트하지 않음</td>
       </tr>
       <tr>
         <td><strong>Panasonic</strong> S5II, GH6</td>
@@ -89,7 +89,7 @@
       <tr>
         <td><strong>OM System</strong> OM-5 II</td>
         <td>예</td>
-        <td>Linux와 브라우저에서는 예. Windows는 테스트하지 않음</td>
+        <td>Linux(ARM64에서만 테스트)와 브라우저에서는 예. Windows는 테스트하지 않음</td>
       </tr>
       <tr>
         <td><strong>Pentax</strong> K-r (PEF와 DNG)</td>
@@ -109,7 +109,7 @@
       <tr>
         <td><strong>Samsung</strong> Galaxy S23 Ultra DNG</td>
         <td>예</td>
-        <td>Linux와 브라우저에서는 예. 다만 50MP 테스트 파일은 약 2스톱 어둡게 보였음. Windows는 테스트하지 않음</td>
+        <td>Linux(ARM64에서만 테스트)와 브라우저에서는 예. 다만 50MP 테스트 파일은 약 2스톱 어둡게 보였음. Windows는 테스트하지 않음</td>
       </tr>
     </tbody>
   </table>
@@ -117,7 +117,9 @@
 
 <p>
   Nikon의 High Efficiency 파일은 Linux와 브라우저에서 열리지 않아요. 여기에서
-  쓰려면 무손실 압축 NEF로 촬영하세요. Mac에서는 macOS 27에서만 테스트했어요. 이들 브랜드의 테스트하지 않은 카메라도 대체로
+  쓰려면 무손실 압축 NEF로 촬영하세요. Mac에서는 macOS 27에서 앱으로 테스트했어요.
+  macOS 26.5.2에서는 Z f 파일 하나가 <a href="/blogs/raw-camera-support.html">디코더 테스트</a>를 통과했지만, 앱 전체를 테스트한 것은 아니에요.
+  이들 브랜드의 테스트하지 않은 카메라도 대체로
   동작하지만, 쓰고 있는 macOS나 현재 rawler 릴리스보다 나중에 출시된
   카메라는 열리지 않을 수 있어요.
 </p>

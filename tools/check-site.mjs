@@ -20,9 +20,8 @@ const redirects = new Set(
 const resolves = (path) =>
   path === "/" || redirects.has(path) || isFile(join(dist, path)) || isFile(join(dist, `${path}.html`));
 
-const canonicals = new Set([`${SITE}/app`]);
-// The web app's own page is copied in from the app repo, not built here.
-const pages = globSync("**/*.html", { cwd: dist }).filter((f) => f !== "app.html");
+const canonicals = new Set();
+const pages = globSync("**/*.html", { cwd: dist });
 for (const file of pages) {
   const html = readFileSync(join(dist, file), "utf8");
   const bad = (msg) => problems.push(`${file}: ${msg}`);

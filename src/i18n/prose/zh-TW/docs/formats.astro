@@ -22,14 +22,14 @@
   iPhone 拍攝的格式，在 macOS 上會透過 Apple 自己的 ImageIO
   框架解碼。Windows、Linux 和瀏覽器版沒有它的解碼器
   ——目前不存在純 Rust 的 HEIC 解碼器可供建置——所以
-  在那些版本中，HEIC 檔案會顯示在網格裡，但無法開啟。改拍或轉換成 JPEG，可以讓資料夾在
+  在那些版本中，HEIC 檔案會顯示在網格裡，但無法開啟，GIF 和 BMP 檔案也一樣。改拍或轉換成 JPEG，可以讓資料夾在
   每個平台上都能讀取。
 </p>
 <h2>已測試的相機</h2>
 <p>
   RAW 支援取決於相機型號，而不只是品牌。macOS
   版透過 Apple 的 ImageIO 解碼 RAW，所以
-  <a href="https://support.apple.com/en-us/122870">Apple 的相機清單</a>
+  <a href="https://support.apple.com/en-us/127493">Apple 的 macOS 27 相機清單</a>
   涵蓋的機型都能開啟。Windows、Linux 和瀏覽器版則改用開源的
   <a href="https://github.com/dnglab/dnglab">rawler</a> 解碼器。
   以下是兩邊都測試過的檔案：
@@ -62,7 +62,7 @@
       </tr>
       <tr>
         <td><strong>Nikon</strong> High Efficiency NEF（Z 8、Z6 III、Z f）</td>
-        <td>是，在 macOS 27 上</td>
+        <td>是，已在 macOS 27 上測試</td>
         <td>在 Linux 和瀏覽器中不支援。未在 Windows 上測試</td>
       </tr>
       <tr>
@@ -73,12 +73,12 @@
       <tr>
         <td><strong>Fujifilm</strong> X-Trans：X-T5</td>
         <td>是</td>
-        <td>在 Linux 上支援。在瀏覽器中可以開啟，但可能顯得不夠清晰。未在 Windows 上測試</td>
+        <td>在 Linux 上支援（僅在 ARM64 上測試）。在瀏覽器中可以開啟，但可能顯得不夠清晰。未在 Windows 上測試</td>
       </tr>
       <tr>
         <td><strong>Fujifilm</strong> X-Trans：X-T4、X-H2S、X100VI</td>
         <td>是</td>
-        <td>未以目前版本測試</td>
+        <td>在瀏覽器中可以開啟，但可能顯得不夠清晰。未在 Windows 和 Linux 上測試</td>
       </tr>
       <tr>
         <td><strong>Panasonic</strong> S5II、GH6</td>
@@ -88,7 +88,7 @@
       <tr>
         <td><strong>OM System</strong> OM-5 II</td>
         <td>是</td>
-        <td>在 Linux 和瀏覽器中支援。未在 Windows 上測試</td>
+        <td>在 Linux（僅在 ARM64 上測試）和瀏覽器中支援。未在 Windows 上測試</td>
       </tr>
       <tr>
         <td><strong>Pentax</strong> K-r（PEF 和 DNG）</td>
@@ -108,7 +108,7 @@
       <tr>
         <td><strong>Samsung</strong> Galaxy S23 Ultra DNG</td>
         <td>是</td>
-        <td>在 Linux 和瀏覽器中支援，但一個 5000 萬像素的測試檔案顯示偏暗約兩級。未在 Windows 上測試</td>
+        <td>在 Linux（僅在 ARM64 上測試）和瀏覽器中支援，但一個 5000 萬像素的測試檔案顯示偏暗約兩級。未在 Windows 上測試</td>
       </tr>
     </tbody>
   </table>
@@ -116,7 +116,8 @@
 
 <p>
   Nikon 的 High Efficiency 檔案在 Linux 和瀏覽器中無法開啟；如果你使用這些版本，
-  請改拍無損壓縮的 NEF。在 Mac 上，只在 macOS 27 上測試過。這些品牌中未經測試的相機通常
+  請改拍無損壓縮的 NEF。在 Mac 上，我們在 macOS 27 上用應用程式測試過這些檔案。在 macOS 26.5.2 上，
+  一個 Z f 檔案通過了<a href="/blogs/raw-camera-support.html">解碼器測試</a>，但那並不是對整個應用程式的測試。這些品牌中未經測試的相機通常
   也能運作，但如果相機在你的 macOS 版本之後或
   目前的 rawler 版本之後才推出，可能就無法使用。
 </p>

@@ -136,7 +136,7 @@ export default {
       },
       fast: {
         title: "Schnell",
-        text: "Rendert auf der GPU. Komplett in Rust geschrieben. Native RAW-Dekodierung in der macOS-Desktop-App.",
+        text: "Rendert auf der GPU. Größtenteils in Rust geschrieben. Native RAW-Dekodierung in der macOS-Desktop-App.",
         link: "Warum Rust",
       },
       formats: {
@@ -214,6 +214,7 @@ export default {
       "linux-x86_64": {
         label: "Für Linux x86 herunterladen",
         note: "Ubuntu 26.04+, Fedora 44+",
+        olderSystems: 'Älteres System, zum Beispiel Ubuntu 24.04 oder Debian 13? Probieren Sie die <a href="/app.html">Web-App</a> in Chrome oder Edge. Sie braucht WebGPU, das unter Linux nicht mit jeder Grafikkarte funktioniert.',
         steps: ["Entpacken Sie das Tarball und starten Sie die Binärdatei darin. Nichts zu installieren, nichts zu konfigurieren."],
       },
       "linux-arm64": {

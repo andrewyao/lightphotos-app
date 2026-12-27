@@ -46,7 +46,7 @@ const { lang } = Astro.props as LanguageProps;
             <tr>
               <th scope="row">Price</th>
               <td class="lp-compare-pick">Free</td>
-              <td>Paid subscription</td>
+              <td>Paid subscription. The mobile app has a free version with fewer features.</td>
             </tr>
             <tr>
               <th scope="row">Account</th>
@@ -70,7 +70,7 @@ const { lang } = Astro.props as LanguageProps;
             </tr>
             <tr>
               <th scope="row">Platforms</th>
-              <td class="lp-compare-pick">macOS, Windows, Linux, and Chrome with no install</td>
+              <td class="lp-compare-pick">macOS, Windows, Linux, and Chrome or Edge with no install</td>
               <td>macOS, Windows, iOS, Android, web. No Linux app.</td>
             </tr>
             <tr>
@@ -116,7 +116,7 @@ const { lang } = Astro.props as LanguageProps;
       <ul class="lp-article-list">
         <li><strong>Lightweight and fast.</strong> Opens instantly, with GPU-accelerated previews and no import step. Folder browsing is smooth and immediate.</li>
         <li><strong>No accounts, no registration, fully local.</strong> There’s nothing to sign up for. Your photos and edits stay on your computer unless you choose to send them somewhere, such as your own Immich server.</li>
-        <li><strong>Free to use.</strong> Download and go, or use the <a href="/app.html">web app</a> in Chrome. No cost, no nags, no subscriptions.</li>
+        <li><strong>Free to use.</strong> Download and go, or use the <a href="/app.html">web app</a> in Chrome or Edge. No cost, no nags, no subscriptions.</li>
         <li><strong>Streamlined culling and rating.</strong> Use number keys and arrow keys for fast selection. Instantly compare frames in a burst to pick the best shot. See <a href="/docs/compare-a-stack.html">Compare a stack</a>.</li>
         <li><strong>Your Lightroom presets.</strong> Point LightPhotos at a folder of Lightroom <code>.xmp</code> presets and apply them in one click, with no copying. See <a href="/docs/presets.html">Presets</a>.</li>
         <li><strong>Quick edits for every photo.</strong> <strong>Auto Adjust</strong> analyzes each photo’s histogram, and <strong>Black &amp; White</strong> or color toggles are one-click for batches or singles.</li>
@@ -139,7 +139,7 @@ const { lang } = Astro.props as LanguageProps;
         <WebAppLink>
           Or <a href="/app.html">open the web app</a>.
           <span slot="fallback">The web app is not available in your current
-          browser. Use Chrome instead.</span>
+          browser. Use Chrome or Edge instead.</span>
         </WebAppLink>
         The
         <a href="/docs.html">help pages</a> cover each part of a shoot, from

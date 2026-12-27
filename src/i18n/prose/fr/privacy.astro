@@ -9,16 +9,18 @@
 
   <h2>En bref</h2>
   <p>
-    Ce site n’utilise ni cookies, ni comptes, ni réseaux publicitaires, ni
-    service d’analyse tiers. Les événements sont envoyés à un point d’accès
-    propre au site, hébergé par Cloudflare, et stockés dans notre base de
-    données Cloudflare D1. Nous n’envoyons aucun événement à des réseaux
+    L’app de bureau ne contient aucun service d’analyse tiers. Ce site web, y
+    compris l’app web, en utilise un&nbsp;: Cloudflare Web Analytics. Il a aussi
+    son propre compteur, qui envoie des événements à un point d’accès propre au
+    site, hébergé par Cloudflare, et les stocke dans notre base de données
+    Cloudflare D1. Ce site n’utilise ni cookies, ni comptes, ni réseaux
+    publicitaires. Nous n’envoyons aucun événement à des réseaux
     publicitaires.
   </p>
 
   <h2>Ce que le site web enregistre</h2>
   <p>
-    Quand vous chargez une page ici, il enregistre le chemin de la page, le
+    Quand vous chargez une page ici, notre propre compteur enregistre le chemin de la page, le
     site d’où vous avez suivi un lien (le domaine seulement, jamais
     l’adresse complète), votre pays, et un numéro de visiteur
     pseudonyme quotidien décrit plus bas. Il enregistre aussi quelques
@@ -37,6 +39,26 @@
     pas un test de performance du décodage. La durée de session et le nombre
     de photos sont donnés par tranches larges. Les messages d’erreur ne sont
     jamais envoyés.
+  </p>
+
+  <h2>Cloudflare Web Analytics</h2>
+  <p>
+    Cloudflare héberge ce site et ajoute son propre script d’analyse aux pages,
+    y compris à l’app web. Quand vous ouvrez une page, le script envoie à
+    Cloudflare l’adresse de cette page, l’adresse de la page d’où vous venez si
+    votre navigateur la communique, les versions de votre navigateur et de votre
+    système d’exploitation, et des mesures comme la vitesse de chargement de la
+    page et la mémoire qu’elle a utilisée. Quand vous quittez ou masquez la page, le
+    script envoie un second message avec d’autres mesures de temps et les noms
+    de parties de la page, par exemple une partie sur laquelle vous avez cliqué.
+    Cloudflare nous montre ainsi les pages vues, les visites, les pays et les temps de chargement. Le script n’envoie ni
+    vos photos ni leurs noms de fichier.
+  </p>
+  <p>
+    Cloudflare reçoit votre adresse IP à chaque requête, comme tout hébergeur
+    web. <a href="https://developers.cloudflare.com/speed/observatory/rum-beacon/">Selon Cloudflare</a>, ce service écarte l’adresse sans la
+    stocker, et le script ne stocke rien dans votre navigateur et n’utilise pas
+    de cookies.
   </p>
 
   <h2>Comment les visiteurs sont comptés sans cookies</h2>
@@ -63,9 +85,10 @@
     plus de deux jours, par un nettoyage qui s’exécute de temps en temps à
     l’arrivée d’événements. C’est important&nbsp;: tant qu’il existe, quelqu’un qui détiendrait
     la base de données pourrait en principe confirmer une hypothèse sur une
-    adresse IP précise en recalculant le hachage. Une fois supprimé, cela
-    devient impossible, pour tout le monde, définitivement, y compris pour
-    moi. Les événements eux-mêmes sont supprimés au bout d’un an, par le
+    adresse IP précise en recalculant le hachage. Sa suppression n’est pas définitive tout de suite&nbsp;: Cloudflare garde un
+    historique de la base de données, à partir duquel il peut être restauré
+    pendant 30&nbsp;jours au maximum. Ensuite, cela devient impossible, pour
+    tout le monde, définitivement, y compris pour moi. Les événements eux-mêmes sont supprimés au bout d’un an, par le
     même nettoyage.
   </p>
 
@@ -75,13 +98,14 @@
     <li>Aucune adresse IP ni chaîne user-agent conservée après le hachage</li>
     <li>Aucun suivi d’un jour à l’autre, d’un site à l’autre ou d’un appareil à l’autre</li>
     <li>Aucun traceur publicitaire&nbsp;; le stockage des événements est hébergé par Cloudflare, et les données ne sont pas vendues</li>
-    <li>Rien sur vos photos&nbsp;: ni noms de fichier, ni dossiers, ni chemins, ni données d’image, jamais</li>
+    <li>Ce site web n’enregistre jamais les noms de fichier, les dossiers, les chemins ni les données d’image de vos photos</li>
   </ul>
 
   <h2>L’app de bureau n’envoie aucune donnée d’usage</h2>
   <p>
     Cette page concerne surtout le site web. L’app à télécharger est une autre
-    affaire&nbsp;: elle n’envoie ni données d’usage ni rapports de plantage.
+    affaire&nbsp;: elle ne contient aucun service d’analyse tiers et n’envoie ni
+    données d’usage ni rapports de plantage.
     Le code qui signale l’usage n’est compilé
     que dans la version pour navigateur. Dans la version de bureau, il
     n’existe pas&nbsp;: il n’est pas désactivé par un réglage auquel vous
@@ -105,8 +129,9 @@
     <li>
       <strong>Export vers Immich.</strong>
       L’app se connecte au serveur que vous indiquez pour vérifier votre clé
-      d’API, lire le nom de votre compte, lister vos albums et envoyer les
-      photos que vous exportez, avec leurs notes en étoiles. Si vous choisissez
+      d’API, lire le nom et l’adresse e-mail de votre compte, lister vos albums et
+      envoyer les photos que vous exportez, avec leurs noms de fichier, leurs
+      dates et leurs notes en étoiles. Si vous choisissez
       un album, elle y ajoute les photos, et le crée d’abord s’il est nouveau. Elle se reconnecte quand vous ouvrez le
       formulaire d’export avec Immich sélectionné.
     </li>
@@ -142,6 +167,9 @@
     navigateur, si celui-ci le permet (WebMCP). Cet agent peut lister les noms de
     fichiers, les notes, les drapeaux et les étiquettes du dossier ouvert, et
     retoucher les photos. Ce qu’un agent fait de ce qu’il voit dépend de lui.
+    Cloudflare ajoute aussi à chaque page quelques outils à lui pour ces agents.
+    Quand un agent en utilise un, Cloudflare reçoit le nom de l’outil, s’il a
+    fonctionné et le temps qu’il a pris.
   </p>
   <p>
     L’app web, accessible à <a href="/app.html">/app.html</a>, signale bien
@@ -158,11 +186,11 @@
 
   <h2>Refuser le suivi</h2>
   <p>
-    Si votre navigateur envoie Do Not Track ou Global Privacy Control, ce
-    site n’enregistre rien du tout, pas même une consultation de page. Pas de
-    bannière, pas de préférence à régler ici. Tout bloqueur de contenu qui
-    empêche la requête fonctionne aussi, et rien ne se casse sur le site
-    quand il le fait.
+    Si votre navigateur envoie Do Not Track ou Global Privacy Control, notre
+    propre compteur n’enregistre rien du tout, pas même une consultation de
+    page. Le script de Cloudflare ne vérifie pas ces signaux et envoie quand même
+    ses données. Un bloqueur de contenu peut arrêter les deux, et rien ne se
+    casse sur le site quand il le fait.
   </p>
 
   <h2>Questions</h2>
