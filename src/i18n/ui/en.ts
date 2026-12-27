@@ -218,8 +218,7 @@ export const en = {
       },
       "linux-x86_64": {
         label: "Download for Linux x86",
-        note: "Ubuntu 26.04+, Fedora 44+",
-        olderSystems: 'On an older system, such as Ubuntu 24.04 or Debian 13, try the <a href="/app.html">web app</a> in Chrome or Edge. It needs WebGPU, which does not work with every graphics card on Linux.',
+        note: "Needs glibc 2.35 or newer. Tested on Ubuntu 24.04, Debian 13 and Fedora 40.",
         steps: ["Extract the tarball and run the binary inside. Nothing to install, nothing to configure."],
       },
       "linux-arm64": {

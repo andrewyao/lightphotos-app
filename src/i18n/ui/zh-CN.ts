@@ -214,8 +214,7 @@ export default {
       },
       "linux-x86_64": {
         label: "下载 Linux x86 版",
-        note: "Ubuntu 26.04+, Fedora 44+",
-        olderSystems: '系统较旧，例如 Ubuntu 24.04 或 Debian 13？可以在 Chrome 或 Edge 中试用<a href="/app.html">网页版</a>。它需要 WebGPU，而在 Linux 上并非所有显卡都支持。',
+        note: "需要 glibc 2.35 或更高版本。已在 Ubuntu 24.04、Debian 13 和 Fedora 40 上测试。",
         steps: ["解压 tarball，运行里面的可执行文件。无需安装，无需配置。"],
       },
       "linux-arm64": {
