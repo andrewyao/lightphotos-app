@@ -49,7 +49,7 @@
     votre navigateur la communique, les versions de votre navigateur et de votre
     système d’exploitation, et des mesures comme la vitesse de chargement de la
     page et la mémoire qu’elle a utilisée. Quand vous quittez ou masquez la page, le
-    script envoie un second message avec d’autres mesures de temps et les noms
+    script envoie un autre message avec d’autres mesures de temps et les noms
     de parties de la page, par exemple une partie sur laquelle vous avez cliqué.
     Cloudflare nous montre ainsi les pages vues, les visites, les pays et les temps de chargement. Le script n’envoie ni
     vos photos ni leurs noms de fichier.
@@ -85,9 +85,10 @@
     plus de deux jours, par un nettoyage qui s’exécute de temps en temps à
     l’arrivée d’événements. C’est important&nbsp;: tant qu’il existe, quelqu’un qui détiendrait
     la base de données pourrait en principe confirmer une hypothèse sur une
-    adresse IP précise en recalculant le hachage. Sa suppression n’est pas définitive tout de suite&nbsp;: Cloudflare garde un
-    historique de la base de données, à partir duquel il peut être restauré
-    pendant 30&nbsp;jours au maximum. Ensuite, cela devient impossible, pour
+    adresse IP précise en recalculant le hachage. La suppression de ce nombre
+    n’est pas définitive tout de suite&nbsp;: Cloudflare garde un historique de
+    la base de données, à partir duquel le nombre peut être restauré pendant
+    30&nbsp;jours au maximum. Ensuite, cela devient impossible, pour
     tout le monde, définitivement, y compris pour moi. Les événements eux-mêmes sont supprimés au bout d’un an, par le
     même nettoyage.
   </p>
@@ -168,8 +169,8 @@
     fichiers, les notes, les drapeaux et les étiquettes du dossier ouvert, et
     retoucher les photos. Ce qu’un agent fait de ce qu’il voit dépend de lui.
     Cloudflare ajoute aussi à chaque page quelques outils à lui pour ces agents.
-    Quand un agent en utilise un, Cloudflare reçoit le nom de l’outil, s’il a
-    fonctionné et le temps qu’il a pris.
+    Quand un agent en utilise un, Cloudflare reçoit le nom de l’outil,
+    l’indication de son succès ou de son échec et le temps qu’il a pris.
   </p>
   <p>
     L’app web, accessible à <a href="/app.html">/app.html</a>, signale bien

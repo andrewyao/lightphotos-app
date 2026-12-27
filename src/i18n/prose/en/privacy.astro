@@ -43,7 +43,7 @@
     Cloudflare the address of that page, the address of the page you came from
     if your browser shares it, your browser and operating system versions, and
     measurements such as how fast the page loaded and how much memory it used.
-    When you leave or hide the page, the script sends a second message with
+    When you leave or hide the page, the script sends another message with
     more timings and the names of parts of the page, such as a part you
     clicked. From this, Cloudflare shows us page views, visits, countries and loading
     times. The script does not send your photos or their file names.
@@ -78,8 +78,9 @@
     days old, by a cleanup that runs now and then as events arrive. That
     matters: while it exists, someone holding the database could in
     principle confirm a guess about one specific IP address by recomputing
-    the hash. Deleting it is not final at once: Cloudflare keeps a history of the
-    database, from which it can be restored for up to 30 days. After that,
+    the hash. Deleting the number is not final at once: Cloudflare keeps a
+    history of the database, from which the number can be restored for up to 30
+    days. After that,
     this stops being possible for anyone, permanently &mdash; including for me. Events themselves are
     deleted after a year, by the same cleanup.
   </p>

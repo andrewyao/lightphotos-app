@@ -104,7 +104,7 @@ const { lang } = Astro.props as LanguageProps;
 
       <h2>Requirements and limits</h2>
       <ul class="lp-article-list">
-        <li>On x86-64: Ubuntu 26.04+, Fedora 44+, or another system with glibc 2.43 or newer.</li>
+        <li>On x86-64: glibc 2.35 or newer. Tested on Ubuntu 24.04, Debian 13 and Fedora 40. Versions 0.1.37 to 0.1.41 do not start on those three, so use 0.1.42 or newer.</li>
         <li>On ARM64: Ubuntu 24.04+, Debian 13+, Fedora 40+, or similar.</li>
         <li>Distributed as a <code>.tar.gz</code>. Unpack and run, nothing to install system-wide.</li>
         <li>RAW decoding on Linux uses the open-source rawler decoder. Tested Sony, Canon, lossless Nikon, Fujifilm GFX, Panasonic, Pentax and Leica files open fully, as do iPhone ProRAW and Pixel DNGs.</li>

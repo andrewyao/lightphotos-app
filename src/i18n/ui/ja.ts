@@ -213,8 +213,7 @@ export default {
       },
       "linux-x86_64": {
         label: "Linux x86版をダウンロード",
-        note: "Ubuntu 26.04以降、Fedora 44以降",
-        olderSystems: 'Ubuntu 24.04やDebian 13など、古いシステムをお使いですか？ChromeまたはEdgeで<a href="/app.html">Webアプリ</a>をお試しください。WebGPUが必要で、Linuxではグラフィックカードによっては動作しません。',
+        note: "glibc 2.35以降が必要です。Ubuntu 24.04、Debian 13、Fedora 40で動作を確認しました。",
         steps: ["tarballを展開し、中のバイナリを実行します。インストールも設定も不要です。"],
       },
       "linux-arm64": {
