@@ -43,7 +43,9 @@
     Cloudflare the address of that page, the address of the page you came from
     if your browser shares it, your browser and operating system versions, and
     measurements such as how fast the page loaded and how much memory it used.
-    From this, Cloudflare shows us page views, visits, countries and loading
+    When you leave or hide the page, the script sends a second message with
+    more timings and the names of parts of the page, such as a part you
+    clicked. From this, Cloudflare shows us page views, visits, countries and loading
     times. The script does not send your photos or their file names.
   </p>
   <p>
@@ -76,8 +78,9 @@
     days old, by a cleanup that runs now and then as events arrive. That
     matters: while it exists, someone holding the database could in
     principle confirm a guess about one specific IP address by recomputing
-    the hash. Once it is gone, that stops being possible at all, for
-    anyone, permanently &mdash; including for me. Events themselves are
+    the hash. Deleting it is not final at once: Cloudflare keeps a history of the
+    database, from which it can be restored for up to 30 days. After that,
+    this stops being possible for anyone, permanently &mdash; including for me. Events themselves are
     deleted after a year, by the same cleanup.
   </p>
 
@@ -87,7 +90,7 @@
     <li>No IP addresses or user-agent strings kept after hashing</li>
     <li>No tracking across days, across sites, or across devices</li>
     <li>No advertising trackers; event storage is hosted by Cloudflare, and data is not sold</li>
-    <li>Nothing about your photos &mdash; no filenames, folders, paths or image data, ever</li>
+    <li>This website records no filenames, folders, paths or image data from your photos, ever</li>
   </ul>
 
   <h2>The desktop app sends no usage data</h2>
@@ -116,9 +119,9 @@
     <li>
       <strong>Immich export.</strong>
       The app connects to the server you enter, to check your API key, read your
-      account name, list your albums and upload the photos you export, with
-      their star ratings. If you choose an album, it adds the photos to it,
-      and creates the album first if it is new.
+      account name and e-mail address, list your albums and upload the photos
+      you export, with their file names, dates and star ratings.
+      If you choose an album, it adds the photos to it, and creates the album first if it is new.
       It reconnects when you open the export form with Immich selected.
     </li>
     <li>
@@ -151,7 +154,9 @@
     photos. The web app can be used by an agent in your browser, if the browser
     supports this (WebMCP). That agent can list the file names, ratings, flags
     and labels in the open folder, and edit the photos. What an agent does with
-    what it sees depends on the agent.
+    what it sees depends on the agent. Cloudflare also adds a few tools of its
+    own for such agents to every page; when an agent uses one, Cloudflare
+    receives the tool&rsquo;s name, whether it worked and how long it took.
   </p>
   <p>
     The web app, running at <a href="/app.html">/app.html</a>, does report

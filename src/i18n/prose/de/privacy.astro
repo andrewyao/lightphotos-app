@@ -40,7 +40,9 @@
     Analyse-Skript hinzu. Wenn Sie eine Seite öffnen, sendet das Skript an Cloudflare
     die Adresse dieser Seite, die Adresse der Seite, von der Sie kommen, sofern Ihr Browser sie
     mitteilt, die Versionen Ihres Browsers und Betriebssystems sowie Messwerte, zum Beispiel wie
-    schnell die Seite geladen wurde und wie viel Speicher sie belegt hat. Daraus zeigt uns Cloudflare
+    schnell die Seite geladen wurde und wie viel Speicher sie belegt hat. Wenn Sie die Seite verlassen oder ausblenden,
+    sendet das Skript eine zweite Nachricht mit weiteren Zeitmesswerten und den Namen von Teilen der
+    Seite, zum Beispiel eines Teils, den Sie angeklickt haben. Daraus zeigt uns Cloudflare
     Seitenaufrufe, Besuche, Länder und Ladezeiten. Ihre Fotos und deren Dateinamen sendet
     das Skript nicht.
   </p>
@@ -73,8 +75,9 @@
     und zwar durch eine Bereinigung, die ab und zu beim Eintreffen von Ereignissen läuft. Das
     ist wichtig: Solange es sie gibt, könnte jemand, der die Datenbank besitzt,
     im Prinzip eine Vermutung über eine bestimmte IP-Adresse bestätigen, indem er
-    den Hash neu berechnet. Ist sie einmal weg, ist das überhaupt nicht mehr möglich, für
-    niemanden, dauerhaft – auch nicht für mich. Die Ereignisse selbst werden
+    den Hash neu berechnet. Mit dem Löschen ist sie nicht sofort endgültig weg: Cloudflare bewahrt einen Verlauf der
+    Datenbank auf, aus dem sie sich bis zu 30 Tage lang wiederherstellen lässt. Danach ist das für
+    niemanden mehr möglich, dauerhaft – auch nicht für mich. Die Ereignisse selbst werden
     nach einem Jahr durch dieselbe Bereinigung gelöscht.
   </p>
 
@@ -84,7 +87,7 @@
     <li>Keine IP-Adressen oder User-Agent-Strings, die nach dem Hashen aufbewahrt werden</li>
     <li>Kein Tracking über Tage, Websites oder Geräte hinweg</li>
     <li>Keine Werbe-Tracker; die Ereignisspeicherung wird von Cloudflare gehostet, und Daten werden nicht verkauft</li>
-    <li>Nichts über Ihre Fotos – nie Dateinamen, Ordner, Pfade oder Bilddaten</li>
+    <li>Diese Website erfasst nie Dateinamen, Ordner, Pfade oder Bilddaten Ihrer Fotos</li>
   </ul>
 
   <h2>Die Desktop-App sendet keine Nutzungsdaten</h2>
@@ -111,7 +114,8 @@
     <li>
       <strong>Export zu Immich.</strong>
       Die App verbindet sich mit dem Server, den Sie eingeben, um Ihren API-Schlüssel zu prüfen,
-      Ihren Kontonamen zu lesen, Ihre Alben aufzulisten und die exportierten Fotos samt Sternebewertung hochzuladen.
+      Ihren Kontonamen und Ihre E-Mail-Adresse zu lesen, Ihre Alben aufzulisten und die exportierten Fotos
+      samt Dateinamen, Datum und Sternebewertung hochzuladen.
       Wenn Sie ein Album wählen, fügt sie die Fotos hinzu und legt das Album vorher an, falls es neu ist.
       Sie verbindet sich erneut, wenn Sie das Exportformular mit ausgewähltem Immich öffnen.
     </li>
@@ -145,7 +149,9 @@
     Fotos sehen. Die Web-App kann von einem Agenten in Ihrem Browser benutzt werden, wenn
     der Browser das unterstützt (WebMCP). Dieser Agent kann Dateinamen, Bewertungen,
     Markierungen und Farbetiketten im geöffneten Ordner auflisten und die Fotos bearbeiten.
-    Was ein Agent mit dem macht, was er sieht, hängt vom Agenten ab.
+    Was ein Agent mit dem macht, was er sieht, hängt vom Agenten ab. Cloudflare fügt außerdem
+    jeder Seite einige eigene Werkzeuge für solche Agenten hinzu. Benutzt ein Agent eines davon,
+    erfährt Cloudflare den Namen des Werkzeugs, ob es funktioniert hat und wie lange es gedauert hat.
   </p>
   <p>
     Die Web-App, die unter <a href="/app.html">/app.html</a> läuft, meldet dagegen,

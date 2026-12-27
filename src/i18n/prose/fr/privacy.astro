@@ -48,8 +48,10 @@
     Cloudflare l’adresse de cette page, l’adresse de la page d’où vous venez si
     votre navigateur la communique, les versions de votre navigateur et de votre
     système d’exploitation, et des mesures comme la vitesse de chargement de la
-    page et la mémoire qu’elle a utilisée. Cloudflare nous montre ainsi les pages
-    vues, les visites, les pays et les temps de chargement. Le script n’envoie ni
+    page et la mémoire qu’elle a utilisée. Quand vous quittez ou masquez la page, le
+    script envoie un second message avec d’autres mesures de temps et les noms
+    de parties de la page, par exemple une partie sur laquelle vous avez cliqué.
+    Cloudflare nous montre ainsi les pages vues, les visites, les pays et les temps de chargement. Le script n’envoie ni
     vos photos ni leurs noms de fichier.
   </p>
   <p>
@@ -83,9 +85,10 @@
     plus de deux jours, par un nettoyage qui s’exécute de temps en temps à
     l’arrivée d’événements. C’est important&nbsp;: tant qu’il existe, quelqu’un qui détiendrait
     la base de données pourrait en principe confirmer une hypothèse sur une
-    adresse IP précise en recalculant le hachage. Une fois supprimé, cela
-    devient impossible, pour tout le monde, définitivement, y compris pour
-    moi. Les événements eux-mêmes sont supprimés au bout d’un an, par le
+    adresse IP précise en recalculant le hachage. Sa suppression n’est pas définitive tout de suite&nbsp;: Cloudflare garde un
+    historique de la base de données, à partir duquel il peut être restauré
+    pendant 30&nbsp;jours au maximum. Ensuite, cela devient impossible, pour
+    tout le monde, définitivement, y compris pour moi. Les événements eux-mêmes sont supprimés au bout d’un an, par le
     même nettoyage.
   </p>
 
@@ -95,7 +98,7 @@
     <li>Aucune adresse IP ni chaîne user-agent conservée après le hachage</li>
     <li>Aucun suivi d’un jour à l’autre, d’un site à l’autre ou d’un appareil à l’autre</li>
     <li>Aucun traceur publicitaire&nbsp;; le stockage des événements est hébergé par Cloudflare, et les données ne sont pas vendues</li>
-    <li>Rien sur vos photos&nbsp;: ni noms de fichier, ni dossiers, ni chemins, ni données d’image, jamais</li>
+    <li>Ce site web n’enregistre jamais les noms de fichier, les dossiers, les chemins ni les données d’image de vos photos</li>
   </ul>
 
   <h2>L’app de bureau n’envoie aucune donnée d’usage</h2>
@@ -126,8 +129,9 @@
     <li>
       <strong>Export vers Immich.</strong>
       L’app se connecte au serveur que vous indiquez pour vérifier votre clé
-      d’API, lire le nom de votre compte, lister vos albums et envoyer les
-      photos que vous exportez, avec leurs notes en étoiles. Si vous choisissez
+      d’API, lire le nom et l’adresse e-mail de votre compte, lister vos albums et
+      envoyer les photos que vous exportez, avec leurs noms de fichier, leurs
+      dates et leurs notes en étoiles. Si vous choisissez
       un album, elle y ajoute les photos, et le crée d’abord s’il est nouveau. Elle se reconnecte quand vous ouvrez le
       formulaire d’export avec Immich sélectionné.
     </li>
@@ -163,6 +167,9 @@
     navigateur, si celui-ci le permet (WebMCP). Cet agent peut lister les noms de
     fichiers, les notes, les drapeaux et les étiquettes du dossier ouvert, et
     retoucher les photos. Ce qu’un agent fait de ce qu’il voit dépend de lui.
+    Cloudflare ajoute aussi à chaque page quelques outils à lui pour ces agents.
+    Quand un agent en utilise un, Cloudflare reçoit le nom de l’outil, s’il a
+    fonctionné et le temps qu’il a pris.
   </p>
   <p>
     L’app web, accessible à <a href="/app.html">/app.html</a>, signale bien
