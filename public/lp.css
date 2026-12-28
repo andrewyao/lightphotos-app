@@ -2251,3 +2251,168 @@ code {
 .lp-lang-menu a[aria-current="true"] {
   color: var(--lp-accent);
 }
+
+/* The feedback page (src/pages/[...lang]/feedback.astro). */
+.lp-feedback {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.4rem;
+}
+
+.lp-feedback [hidden],
+.lp-feedback[hidden],
+.lp-fb-done[hidden] {
+  display: none;
+}
+
+.lp-fb-voice {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 2rem 1rem;
+  background: var(--lp-card);
+  border: 1px solid var(--lp-line);
+  border-radius: 18px;
+}
+
+.lp-article .lp-fb-voice p,
+.lp-article .lp-feedback > p {
+  margin-top: 0;
+}
+
+.lp-fb-record {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7em;
+  padding: 0.9em 2em;
+  border: 0;
+  border-radius: 999px;
+  background: #c4302b;
+  color: #fff;
+  font: inherit;
+  font-size: 1.2rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.lp-fb-record:hover {
+  background: #a92622;
+}
+
+.lp-fb-record:disabled,
+.lp-feedback .lp-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.lp-fb-record:focus-visible,
+.lp-fb-remove:focus-visible,
+.lp-feedback .lp-btn:focus-visible {
+  outline: 3px solid var(--lp-accent);
+  outline-offset: 3px;
+}
+
+.lp-fb-dot {
+  width: 0.85em;
+  height: 0.85em;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.lp-fb-recording .lp-fb-dot {
+  border-radius: 2px;
+  animation: lp-fb-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes lp-fb-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-fb-recording .lp-fb-dot {
+    animation: none;
+  }
+}
+
+.lp-fb-time {
+  font-variant-numeric: tabular-nums;
+}
+
+.lp-fb-clip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  max-width: 100%;
+}
+
+.lp-fb-clip audio {
+  max-width: 100%;
+}
+
+.lp-fb-remove {
+  padding: 0.4em 0.9em;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.lp-fb-field {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.lp-fb-field textarea,
+.lp-fb-field input {
+  width: 100%;
+  padding: 0.7em 0.9em;
+  background: var(--surface-input);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  color: inherit;
+  /* 16px or more, or iOS zooms the page on focus. */
+  font: inherit;
+  resize: vertical;
+}
+
+.lp-fb-field textarea:focus-visible,
+.lp-fb-field input:focus-visible {
+  outline: 2px solid var(--lp-accent);
+  outline-offset: 1px;
+}
+
+.lp-fb-note {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--lp-muted);
+  overflow-wrap: anywhere;
+}
+
+.lp-fb-voice .lp-fb-note {
+  text-align: center;
+}
+
+.lp-fb-error {
+  font-weight: 600;
+}
+
+.lp-fb-note:empty,
+.lp-fb-error:empty {
+  display: none;
+}
+
+.lp-fb-done:focus {
+  outline: none;
+}

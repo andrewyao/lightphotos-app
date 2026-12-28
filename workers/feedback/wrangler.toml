@@ -1,0 +1,39 @@
+# Receives feedback from lightphotos.app/feedback and the app, stores it, and
+# emails it. It is a Worker of its own because Pages Functions have no email
+# binding and no cron. The site reaches it through the FEEDBACK service binding
+# in ../../wrangler.toml, so it needs no public address.
+name = "lightphotos-feedback"
+main = "index.js"
+compatibility_date = "2026-09-21"
+workers_dev = false
+preview_urls = false
+
+[triggers]
+crons = ["17 * * * *"]
+
+[ai]
+binding = "AI"
+
+[[send_email]]
+name = "EMAIL"
+allowed_sender_addresses = ["feedback@lightphotos.app"]
+
+[[r2_buckets]]
+binding = "AUDIO"
+bucket_name = "lightphotos-feedback"
+
+# Create with `npx wrangler d1 create lightphotos_feedback`, then paste its id.
+[[d1_databases]]
+binding = "DB"
+database_name = "lightphotos_feedback"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+[[ratelimits]]
+name = "LIMIT"
+namespace_id = "4101"
+simple = { limit = 5, period = 60 }
+
+# FEEDBACK_TO, the address that receives the emails, is a secret:
+#   npx wrangler secret put FEEDBACK_TO
+# For local runs put it in .dev.vars, which git ignores.

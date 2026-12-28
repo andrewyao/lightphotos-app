@@ -13,6 +13,7 @@ const translated = [
   "/",
   "/downloads.html",
   "/blogs.html",
+  "/feedback.html",
   "/privacy.html",
   "/terms.html",
   ...docSlugs.map((slug) => `/docs/${slug}.html`),

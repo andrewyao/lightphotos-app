@@ -348,6 +348,36 @@ export const en = {
   },
 
   pages: {
+    feedback: {
+      title: "Feedback — LightPhotos",
+      desc: "Tell us what is wrong or missing in LightPhotos. Record it or type it.",
+      heading: "Feedback",
+      dek: "What is broken, missing or annoying? Press Record and say it, or type it.",
+      remove: "Delete recording",
+      typeLabel: "Or type it",
+      emailLabel: "Your email, if you want a reply (optional)",
+      privacyNote: "Your message goes to the author of LightPhotos. Cloudflare turns recordings into text. See <a href=\"/privacy.html\">Privacy</a>.",
+      doneTitle: "Thank you",
+      doneBody: "Your message has been sent.",
+      again: "Send another",
+      // Read by public/lp-feedback.js.
+      js: {
+        record: "Record",
+        stop: "Stop",
+        send: "Send",
+        sending: "Sending…",
+        retry: "Try again",
+        details: "Sent with your message: {details}",
+        empty: "Record or type something first.",
+        badEmail: "Check the email address, or leave it empty.",
+        micBlocked: "The browser can’t use the microphone. Allow it for this site in your browser and system settings, or type your message.",
+        micMissing: "No microphone was found. You can type your message.",
+        micFailed: "Recording didn’t work. Try again, or type your message.",
+        busy: "Too many messages in a short time. Wait a minute, then try again.",
+        tooLarge: "The recording is too large. Delete it and record a shorter one.",
+        failed: "Your message was not sent. It is still here. Check your connection, then try again.",
+      },
+    },
     privacy: {
       title: "Privacy — LightPhotos",
       desc: "What LightPhotos counts on this website, what it deliberately does not, and when the desktop app connects to a network.",

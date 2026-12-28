@@ -11,3 +11,9 @@ compatibility_date = "2026-09-21"
 binding = "ANALYTICS"
 database_name = "lightphotos_analytics"
 database_id = "c449f9c2-1aca-4dec-ba1b-3a05a322a9a4"
+
+# Where functions/api/feedback.js sends feedback. Deploy that Worker first
+# (workers/feedback/), or the site's own deploy fails on the missing service.
+[[services]]
+binding = "FEEDBACK"
+service = "lightphotos-feedback"
