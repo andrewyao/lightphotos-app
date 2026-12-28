@@ -26,7 +26,7 @@ bucket_name = "lightphotos-feedback"
 [[d1_databases]]
 binding = "DB"
 database_name = "lightphotos_feedback"
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "5be5e22d-0823-4b18-8a16-ddbff8ed9eaf"
 migrations_dir = "migrations"
 
 [[ratelimits]]
