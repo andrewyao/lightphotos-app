@@ -22,7 +22,7 @@
   var id = newId();
 
   var shown = [
-    details.app || details.version ? "LightPhotos " + (details.version || details.app) : "",
+    details.version ? "LightPhotos " + details.version : "", details.app,
     [details.os, details.arch].filter(Boolean).join(" "),
     details.gpu, details.view, details.browser, details.lang,
   ].filter(Boolean).join(", ");
