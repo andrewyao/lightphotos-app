@@ -38,6 +38,7 @@
 .ph.ph-download-simple:before { content: "\e20c"; }
 .ph.ph-article:before { content: "\e0a8"; }
 .ph.ph-question:before { content: "\e3e8"; }
+.ph.ph-chat-circle-text:before { content: "\e16e"; }
 .ph.ph-discord-logo:before { content: "\e61a"; }
 .ph.ph-translate:before { content: "\e4a2"; }
 .ph-bold.ph-download-simple:before { content: "\e20c"; }
@@ -339,9 +340,9 @@ body {
   color: var(--lp-ink);
 }
 
-/* Phone header: the three nav links collapse to icons so the bar stays on one
+/* Phone and tablet header: the nav links collapse to icons so the bar stays on one
  * line. Labels stay in the DOM (visually hidden) so each link keeps its
- * accessible name; ≥620px swaps back to the text nav with '|' separators. */
+ * accessible name; ≥900px, where the longest (French) fits, swaps back to the text nav with '|' separators. */
 .lp-nav-icon {
   font-size: 1.15rem;
 }
@@ -361,8 +362,7 @@ body {
   padding: 0.3rem;
 }
 
-/* Six icons plus the theme button only just fit beside the brand on the
- * narrowest phones. */
+/* The icons and buttons only just fit beside the brand on narrow phones. */
 @media (max-width: 379px) {
   .lp-site-header {
     padding-left: 1rem;
@@ -374,7 +374,14 @@ body {
   }
 }
 
-@media (min-width: 620px) {
+/* The narrowest phones have no room for GitHub too. */
+@media (max-width: 359px) {
+  .lp-site-header nav a.lp-nav-glyph {
+    display: none;
+  }
+}
+
+@media (min-width: 900px) {
   .lp-brand {
     font-size: 1.25rem;
   }
@@ -416,18 +423,6 @@ body {
 
   .lp-site-header nav a.lp-nav-glyph + a.lp-nav-glyph::before {
     content: none;
-  }
-}
-
-/* Just past the phone breakpoint the text nav is a tight fit; narrow the
- * separators and gaps until there is room. */
-@media (min-width: 620px) and (max-width: 759px) {
-  .lp-header-right {
-    gap: 0.8rem;
-  }
-
-  .lp-site-header nav a + a::before {
-    margin: 0 0.55em;
   }
 }
 
