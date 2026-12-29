@@ -103,9 +103,9 @@ export default {
 
   home: {
     title: "LightPhotos — RAW写真のための、無料のオープンソースLightroom代替",
-    desc: "RAW写真の選別、レーティング、編集、書き出しをすばやく。macOS、Windows、Linux、そしてブラウザ（デスクトップ版のChromeまたはEdge）で使える、無料のオープンソースのLightroom代替です。サブスクリプションもアカウントも不要。写真と編集内容がコンピュータの外に出ることはありません。",
+    desc: "RAW写真の選別、レーティング、編集、書き出しをすばやく。macOS、Windows、Linux、そしてブラウザ（デスクトップ版のChromeまたはEdge）で使える、無料のオープンソースのLightroom代替です。サブスクリプションもアカウントも不要。写真と編集内容は、自分で送ることを選ばない限り、コンピュータの外に出ません。",
     tagline: "RAW写真の選別と編集を、すばやく。",
-    lede: "macOS、Windows、Linux、そしてブラウザ（デスクトップ版のChromeまたはEdge）で使える、無料のオープンソースのLightroom代替。写真と編集内容がコンピュータの外に出ることはありません。",
+    lede: "macOS、Windows、Linux、そしてブラウザ（デスクトップ版のChromeまたはEdge）で使える、無料のオープンソースのLightroom代替。写真と編集内容は、自分で送ることを選ばない限り、コンピュータの外に出ません。",
     download: "ダウンロード",
     downloadFor: "{os}版をダウンロード",
     openInBrowser: "ブラウザで開く",
@@ -161,7 +161,7 @@ export default {
 
   downloads: {
     title: "LightPhotosをダウンロード",
-    desc: "macOS、Windows、Linux向けのLightPhotosデスクトップアプリをダウンロード。Apple Silicon、x86-64、ARM64向けのネイティブビルドで、無料、オフライン対応、サイズは12 MB未満。",
+    desc: "macOS、Windows、Linux向けのLightPhotosデスクトップアプリをダウンロード。Apple Silicon、x86-64、ARM64向けのネイティブビルドで、無料、オフライン対応、サイズは最大でも約20 MB。",
     // The heading is drawn in two weights; the split can fall anywhere in the word.
     headingLead: "ダウン",
     headingLight: "ロード",

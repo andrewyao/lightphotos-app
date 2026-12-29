@@ -103,9 +103,9 @@ export default {
 
   home: {
     title: "LightPhotos — eine kostenlose Open-Source-Alternative zu Lightroom für RAW-Fotos",
-    desc: "RAW-Fotos schnell aussortieren, bewerten, bearbeiten und exportieren. Eine kostenlose Open-Source-Alternative zu Lightroom für macOS, Windows, Linux und den Browser (Chrome oder Edge am Desktop). Kein Abo, kein Konto, und Ihre Fotos und Bearbeitungen verlassen nie Ihren Rechner.",
+    desc: "RAW-Fotos schnell aussortieren, bewerten, bearbeiten und exportieren. Eine kostenlose Open-Source-Alternative zu Lightroom für macOS, Windows, Linux und den Browser (Chrome oder Edge am Desktop). Kein Abo, kein Konto, und Ihre Fotos und Bearbeitungen bleiben auf Ihrem Rechner, es sei denn, Sie möchten sie senden.",
     tagline: "RAW-Fotos schnell aussortieren und bearbeiten.",
-    lede: "Eine kostenlose Open-Source-Alternative zu Lightroom für macOS, Windows, Linux und den Browser (Chrome oder Edge am Desktop). Ihre Fotos und Bearbeitungen verlassen nie Ihren Rechner.",
+    lede: "Eine kostenlose Open-Source-Alternative zu Lightroom für macOS, Windows, Linux und den Browser (Chrome oder Edge am Desktop). Ihre Fotos und Bearbeitungen bleiben auf Ihrem Rechner, es sei denn, Sie möchten sie senden.",
     download: "Herunterladen",
     downloadFor: "Für {os} herunterladen",
     openInBrowser: "Im Browser öffnen",
@@ -161,7 +161,7 @@ export default {
 
   downloads: {
     title: "LightPhotos herunterladen",
-    desc: "Laden Sie die LightPhotos-Desktop-App für macOS, Windows und Linux herunter. Native Builds für Apple Silicon, x86-64 und ARM64 – kostenlos, offline und unter 12 MB.",
+    desc: "Laden Sie die LightPhotos-Desktop-App für macOS, Windows und Linux herunter. Native Builds für Apple Silicon, x86-64 und ARM64 – kostenlos, offline und höchstens etwa 20 MB groß.",
     // The heading is drawn in two weights; the split can fall anywhere in the word.
     headingLead: "Down",
     headingLight: "loads",

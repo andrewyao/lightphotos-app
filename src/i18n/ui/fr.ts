@@ -103,9 +103,9 @@ export default {
 
   home: {
     title: "LightPhotos — une alternative libre et gratuite à Lightroom pour les photos RAW",
-    desc: "Triez, notez, retouchez et exportez vos photos RAW rapidement. Une alternative libre et gratuite à Lightroom pour macOS, Windows, Linux et le navigateur (Chrome ou Edge sur ordinateur). Sans abonnement, sans compte, et vos photos et vos retouches ne quittent jamais votre ordinateur.",
+    desc: "Triez, notez, retouchez et exportez vos photos RAW rapidement. Une alternative libre et gratuite à Lightroom pour macOS, Windows, Linux et le navigateur (Chrome ou Edge sur ordinateur). Sans abonnement, sans compte, et vos photos et vos retouches restent sur votre ordinateur, sauf si vous choisissez de les envoyer.",
     tagline: "Triez et retouchez vos photos RAW rapidement.",
-    lede: "Une alternative libre et gratuite à Lightroom pour macOS, Windows, Linux et le navigateur (Chrome ou Edge sur ordinateur). Vos photos et vos retouches ne quittent jamais votre ordinateur.",
+    lede: "Une alternative libre et gratuite à Lightroom pour macOS, Windows, Linux et le navigateur (Chrome ou Edge sur ordinateur). Vos photos et vos retouches restent sur votre ordinateur, sauf si vous choisissez de les envoyer.",
     download: "Télécharger",
     downloadFor: "Télécharger pour {os}",
     openInBrowser: "Ouvrir dans le navigateur",
@@ -161,7 +161,7 @@ export default {
 
   downloads: {
     title: "Télécharger LightPhotos",
-    desc: "Téléchargez l’app de bureau LightPhotos pour macOS, Windows et Linux. Versions natives pour Apple Silicon, x86-64 et ARM64, gratuites, hors ligne et de moins de 12 Mo.",
+    desc: "Téléchargez l’app de bureau LightPhotos pour macOS, Windows et Linux. Versions natives pour Apple Silicon, x86-64 et ARM64, gratuites, hors ligne et d’environ 20 Mo au plus.",
     // The heading is drawn in two weights; the split can fall anywhere in the word.
     headingLead: "Télé",
     headingLight: "chargements",

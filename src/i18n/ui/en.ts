@@ -106,9 +106,9 @@ export const en = {
 
   home: {
     title: "LightPhotos — a free, open-source Lightroom alternative for RAW photos",
-    desc: "Cull, rate, edit and export RAW photos fast. A free, open-source alternative to Lightroom for macOS, Windows, Linux and the browser (desktop Chrome or Edge). No subscription, no account, and your photos and edits never leave your computer.",
+    desc: "Cull, rate, edit and export RAW photos fast. A free, open-source alternative to Lightroom for macOS, Windows, Linux and the browser (desktop Chrome or Edge). No subscription, no account, and your photos and edits stay on your computer unless you choose to send them.",
     tagline: "Cull and edit RAW photos fast.",
-    lede: "A free, open-source Lightroom alternative for macOS, Windows, Linux and the browser (desktop Chrome or Edge). Your photos and edits never leave your computer.",
+    lede: "A free, open-source Lightroom alternative for macOS, Windows, Linux and the browser (desktop Chrome or Edge). Your photos and edits stay on your computer unless you choose to send them.",
     download: "Download",
     downloadFor: "Download for {os}",
     openInBrowser: "Open in browser",
@@ -164,7 +164,7 @@ export const en = {
 
   downloads: {
     title: "Download LightPhotos",
-    desc: "Download the LightPhotos desktop app for macOS, Windows and Linux. Native builds for Apple Silicon, x86-64 and ARM64 — free, offline and under 12 MB.",
+    desc: "Download the LightPhotos desktop app for macOS, Windows and Linux. Native builds for Apple Silicon, x86-64 and ARM64 — free, offline and about 20 MB or less.",
     // The heading is drawn in two weights; the split can fall anywhere in the word.
     headingLead: "Down",
     headingLight: "loads",

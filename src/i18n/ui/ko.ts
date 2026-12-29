@@ -102,9 +102,9 @@ export default {
 
   home: {
     title: "LightPhotos — RAW 사진을 위한 무료 오픈 소스 Lightroom 대안",
-    desc: "RAW 사진을 빠르게 선별하고, 별점을 매기고, 편집하고, 내보내세요. macOS, Windows, Linux, 브라우저(데스크톱 Chrome 또는 Edge)에서 쓸 수 있는 무료 오픈 소스 Lightroom 대안이에요. 구독도 계정도 필요 없고, 사진과 편집 내용은 컴퓨터 밖으로 나가지 않아요.",
+    desc: "RAW 사진을 빠르게 선별하고, 별점을 매기고, 편집하고, 내보내세요. macOS, Windows, Linux, 브라우저(데스크톱 Chrome 또는 Edge)에서 쓸 수 있는 무료 오픈 소스 Lightroom 대안이에요. 구독도 계정도 필요 없고, 사진과 편집 내용은 직접 보내기로 선택하지 않는 한 컴퓨터 밖으로 나가지 않아요.",
     tagline: "RAW 사진을 빠르게 선별하고 편집하세요.",
-    lede: "macOS, Windows, Linux, 브라우저(데스크톱 Chrome 또는 Edge)에서 쓸 수 있는 무료 오픈 소스 Lightroom 대안이에요. 사진과 편집 내용은 컴퓨터 밖으로 나가지 않아요.",
+    lede: "macOS, Windows, Linux, 브라우저(데스크톱 Chrome 또는 Edge)에서 쓸 수 있는 무료 오픈 소스 Lightroom 대안이에요. 사진과 편집 내용은 직접 보내기로 선택하지 않는 한 컴퓨터 밖으로 나가지 않아요.",
     download: "다운로드",
     downloadFor: "{os}용 다운로드",
     openInBrowser: "브라우저에서 열기",
@@ -160,7 +160,7 @@ export default {
 
   downloads: {
     title: "LightPhotos 다운로드",
-    desc: "macOS, Windows, Linux용 LightPhotos 데스크톱 앱을 다운로드하세요. Apple Silicon, x86-64, ARM64용 네이티브 빌드로, 무료이고 오프라인에서 동작하며 용량은 12 MB 미만이에요.",
+    desc: "macOS, Windows, Linux용 LightPhotos 데스크톱 앱을 다운로드하세요. Apple Silicon, x86-64, ARM64용 네이티브 빌드로, 무료이고 오프라인에서 동작하며 용량은 최대 약 20 MB예요.",
     // The heading is drawn in two weights; the split can fall anywhere in the word.
     headingLead: "다운",
     headingLight: "로드",

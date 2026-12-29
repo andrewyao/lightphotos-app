@@ -104,9 +104,9 @@ export default {
 
   home: {
     title: "LightPhotos：免費、開源的 RAW 照片 Lightroom 替代方案",
-    desc: "快速篩選、評等、編輯和匯出 RAW 照片。免費、開源的 Lightroom 替代方案，支援 macOS、Windows、Linux 和瀏覽器（桌面版 Chrome 或 Edge）。不需訂閱、不需帳號，你的照片和編輯內容絕不會離開你的電腦。",
+    desc: "快速篩選、評等、編輯和匯出 RAW 照片。免費、開源的 Lightroom 替代方案，支援 macOS、Windows、Linux 和瀏覽器（桌面版 Chrome 或 Edge）。不需訂閱、不需帳號，除非你選擇傳送，否則你的照片和編輯內容都會留在你的電腦上。",
     tagline: "快速篩選和編輯 RAW 照片。",
-    lede: "免費、開源的 Lightroom 替代方案，支援 macOS、Windows、Linux 和瀏覽器（桌面版 Chrome 或 Edge）。你的照片和編輯內容絕不會離開你的電腦。",
+    lede: "免費、開源的 Lightroom 替代方案，支援 macOS、Windows、Linux 和瀏覽器（桌面版 Chrome 或 Edge）。除非你選擇傳送，否則你的照片和編輯內容都會留在你的電腦上。",
     download: "下載",
     downloadFor: "下載 {os} 版",
     openInBrowser: "在瀏覽器中開啟",
@@ -162,7 +162,7 @@ export default {
 
   downloads: {
     title: "下載 LightPhotos",
-    desc: "下載適用於 macOS、Windows 和 Linux 的 LightPhotos 桌面版。提供 Apple Silicon、x86-64 和 ARM64 原生版本——免費、可離線使用，小於 12 MB。",
+    desc: "下載適用於 macOS、Windows 和 Linux 的 LightPhotos 桌面版。提供 Apple Silicon、x86-64 和 ARM64 原生版本——免費、可離線使用，大小最多約 20 MB。",
     // The heading is drawn in two weights; the split can fall anywhere in the word.
     headingLead: "下",
     headingLight: "載",
