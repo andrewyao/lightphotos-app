@@ -9,7 +9,7 @@ export const getStaticPaths = languagePaths;
 const { lang } = Astro.props as LanguageProps;
 const t = ui(lang).pages.feedback;
 ---
-<Base title={t.title} desc={t.desc} lang={lang} path="/feedback.html">
+<Base title={t.title} desc={t.desc} active="feedback" lang={lang} path="/feedback.html">
   <main class="lp-page">
     <article class="lp-article">
       <header class="lp-article-head">
