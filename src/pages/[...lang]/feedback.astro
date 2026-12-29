@@ -1,0 +1,57 @@
+---
+import Base from "../../layouts/Base.astro";
+import { languagePaths, type LanguageProps } from "../../i18n/routes";
+import { ui } from "../../i18n/ui";
+
+// The app's Feedback button opens this page and passes its details in the URL
+// fragment, as /feedback#app=…&version=…. public/lp-feedback.js does the rest.
+export const getStaticPaths = languagePaths;
+const { lang } = Astro.props as LanguageProps;
+const t = ui(lang).pages.feedback;
+---
+<Base title={t.title} desc={t.desc} lang={lang} path="/feedback.html">
+  <main class="lp-page">
+    <article class="lp-article">
+      <header class="lp-article-head">
+        <h1>{t.heading}</h1>
+        <p class="lp-article-dek">{t.dek}</p>
+      </header>
+
+      <form class="lp-feedback" id="lp-feedback" data-lang={lang} data-text={JSON.stringify(t.js)} novalidate>
+        <div class="lp-fb-voice" data-fb="voice">
+          <button type="button" class="lp-fb-record" data-fb="record">
+            <span class="lp-fb-dot" aria-hidden="true"></span>
+            <span data-fb="record-label">{t.js.record}</span>
+          </button>
+          <p class="lp-fb-time" data-fb="time" role="timer" hidden></p>
+          <div class="lp-fb-clip" data-fb="clip" hidden>
+            <audio controls data-fb="player"></audio>
+            <button type="button" class="lp-fb-remove" data-fb="remove">{t.remove}</button>
+          </div>
+          <p class="lp-fb-note" data-fb="mic-note" role="status"></p>
+        </div>
+
+        <label class="lp-fb-field">
+          <span>{t.typeLabel}</span>
+          <textarea name="text" rows="4" maxlength="5000"></textarea>
+        </label>
+        <label class="lp-fb-field">
+          <span>{t.emailLabel}</span>
+          <input type="email" name="email" maxlength="254" autocomplete="email" />
+        </label>
+
+        <p class="lp-fb-note" data-fb="details"></p>
+        <button type="submit" class="lp-btn" data-fb="send">{t.js.send}</button>
+        <p class="lp-fb-error" data-fb="error" role="alert"></p>
+        <p class="lp-fb-note" set:html={t.privacyNote} />
+      </form>
+
+      <div class="lp-fb-done" data-fb="done" tabindex="-1" hidden>
+        <h2>{t.doneTitle}</h2>
+        <p>{t.doneBody}</p>
+        <p><button type="button" class="lp-btn" data-fb="again">{t.again}</button></p>
+      </div>
+    </article>
+  </main>
+  <script src="/lp-feedback.js" is:inline></script>
+</Base>

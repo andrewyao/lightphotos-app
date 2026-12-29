@@ -55,7 +55,7 @@ export function webAppHref(locale: Locale): string {
 // same hrefs the English pages use. Only pages that exist in every language are
 // touched; links to the web app get the page's `?lang=`, and external links stay
 // as written.
-const INTERNAL_LINK = /href="(\/(?:docs\/[a-z0-9-]+|docs|blogs\/[a-z0-9-]+|blogs|privacy|terms|downloads)\.html)"/g;
+const INTERNAL_LINK = /href="(\/(?:docs\/[a-z0-9-]+|docs|blogs\/[a-z0-9-]+|blogs|privacy|terms|downloads|feedback)\.html)"/g;
 const WEB_APP_LINK = /href="\/app\.html"/g;
 
 export function localizeLinks(html: string, locale: Locale): string {
