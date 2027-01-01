@@ -1,7 +1,8 @@
-# Receives feedback from lightphotos.app/feedback and the app, stores it, and
-# emails it. It is a Worker of its own because Pages Functions have no email
-# binding and no cron. The site reaches it through the FEEDBACK service binding
-# in ../../wrangler.toml, so it needs no public address.
+# Receives feedback from lightphotos.app/feedback, the app and the
+# andrewyao.app/<app>/feedback pages (in andrewyao-app), stores it, and emails
+# it. It is a Worker of its own because Pages Functions have no email binding
+# and no cron. Both sites reach it through a FEEDBACK service binding, as in
+# ../../wrangler.toml, so it needs no public address.
 name = "lightphotos-feedback"
 main = "index.js"
 compatibility_date = "2026-09-21"

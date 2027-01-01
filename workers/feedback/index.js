@@ -11,9 +11,10 @@ const MAX_ATTEMPTS = 5;
 const CLAIM_SECONDS = 15 * 60;
 const KEEP_SECONDS = 180 * 86400;
 const DAILY = { transcript: 200, email: 200 };
-const FROM = { email: "feedback@lightphotos.app", name: "LightPhotos feedback" };
+const FROM = "feedback@lightphotos.app";
 
-const DETAIL_KEYS = ["app", "version", "os", "arch", "gpu", "lang", "view", "browser"];
+// "product" is the app on andrewyao.app a message is about. LightPhotos sends none.
+const DETAIL_KEYS = ["product", "app", "version", "os", "arch", "gpu", "lang", "view", "browser"];
 const AUDIO_EXT = {
   "audio/wav": "wav",
   "audio/webm": "webm",
@@ -231,7 +232,8 @@ function base64(buffer) {
 
 function compose(row, transcript, note, audio, to) {
   const heard = row.audio_type ? transcript || note || "(No speech was heard.)" : "";
-  const details = Object.entries(JSON.parse(row.details || "{}")).map(([k, v]) => `${k}: ${v}`);
+  const given = JSON.parse(row.details || "{}");
+  const details = Object.entries(given).map(([k, v]) => `${k}: ${v}`);
   const parts = [];
   if (heard) parts.push(`Said:\n${heard}`);
   if (row.text) parts.push(`Typed:\n${row.text}`);
@@ -242,8 +244,8 @@ function compose(row, transcript, note, audio, to) {
   const gist = (row.text || transcript || "voice message").replace(/\s+/g, " ").trim();
   const message = {
     to,
-    from: FROM,
-    subject: `Feedback: ${gist.length > 70 ? `${gist.slice(0, 70)}…` : gist}`,
+    from: { email: FROM, name: `${given.product || "LightPhotos"} feedback` },
+    subject: `${given.product ? `${given.product} feedback` : "Feedback"}: ${gist.length > 70 ? `${gist.slice(0, 70)}…` : gist}`,
     text: parts.join("\n\n"),
   };
   if (row.email) message.replyTo = row.email;
