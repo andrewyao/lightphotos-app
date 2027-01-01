@@ -74,6 +74,13 @@ test('text alone is enough, and needs no transcription', async () => {
   assert.equal(env.heard.length, 0);
   assert.equal(env.sent[0].attachments, undefined);
   assert.equal(env.sent[0].subject, 'Feedback: Hello');
+  assert.deepEqual(env.sent[0].from, { email: 'feedback@lightphotos.app', name: 'LightPhotos feedback' });
+});
+test('a message about another app is emailed under its name', async () => {
+  const env = environment();
+  await send(env, { text: 'Hello', details: JSON.stringify({ product: 'Light Cricket' }) });
+  assert.equal(env.sent[0].subject, 'Light Cricket feedback: Hello');
+  assert.deepEqual(env.sent[0].from, { email: 'feedback@lightphotos.app', name: 'Light Cricket feedback' });
 });
 test('sending the same message again stores and emails it once', async () => {
   const env = environment();
